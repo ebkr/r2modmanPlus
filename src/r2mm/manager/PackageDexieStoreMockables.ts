@@ -5,6 +5,20 @@
  * on Node environment where the tests run.
  */
 
+export interface DexieSortTrending {
+    community: string;
+    package_id: string;
+    sort_order: number;
+    date_fetched: Date;
+}
+
+export interface DexieSortNewAndTrending {
+    community: string;
+    package_id: string;
+    sort_order: number;
+    date_fetched: Date;
+}
+
 export interface DexieVersion {
     full_name: string;
     name: string;

@@ -44,7 +44,12 @@ function runFilter() {
         result = result.filter(x => filterAll.every(c => x.getCategories().includes(c)));
     }
 
-    if (store.state.modFilters.sortBehaviour === SortingStyle.RELEVANCE) {
+    const sortBehaviour = store.state.modFilters.sortBehaviour;
+    if (
+        sortBehaviour === SortingStyle.TRENDING
+        || sortBehaviour === SortingStyle.NEW_AND_TRENDING
+        || sortBehaviour === SortingStyle.RELEVANCE
+    ) {
         result = bumpExactMatches(result, searchFilter.value.trim().toLowerCase());
     }
 
@@ -91,13 +96,25 @@ function bumpExactMatches(mods: ThunderstoreMod[], query: string): ThunderstoreM
     return [...relevanceMatches, ...others];
 }
 
+function getSortPosition(sortOrder: Map<string, number>, mod: ThunderstoreMod): number {
+    return sortOrder.get(mod.getFullName()) ?? Number.MAX_SAFE_INTEGER;
+}
+
 function runSort() {
     const sortDescending = store.state.modFilters.sortDirection === SortDirection.STANDARD;
     const sortBehaviour = store.state.modFilters.sortBehaviour;
+    const sortTrending = store.state.tsMods.sortTrending;
+    const sortNewAndTrending = store.state.tsMods.sortNewAndTrending;
     const sorted = [...store.state.tsMods.mods];
     sorted.sort((a, b) => {
         let result: boolean;
         switch (sortBehaviour) {
+            case SortingStyle.TRENDING:
+                result = getSortPosition(sortTrending, a) >= getSortPosition(sortTrending, b);
+                break;
+            case SortingStyle.NEW_AND_TRENDING:
+                result = getSortPosition(sortNewAndTrending, a) >= getSortPosition(sortNewAndTrending, b);
+                break;
             case SortingStyle.LAST_UPDATED:
                 result = a.getDateUpdated() < b.getDateUpdated();
                 break;
@@ -125,6 +142,8 @@ watch([
         () => store.state.modFilters.sortDirection,
         () => store.state.modFilters.sortBehaviour,
         () => store.state.tsMods.mods,
+        () => store.state.tsMods.sortTrending,
+        () => store.state.tsMods.sortNewAndTrending,
     ],
     runSort,
     { immediate: true }
