@@ -96,25 +96,43 @@ function bumpExactMatches(mods: ThunderstoreMod[], query: string): ThunderstoreM
     return [...relevanceMatches, ...others];
 }
 
-function getSortPosition(sortOrder: Map<string, number>, mod: ThunderstoreMod): number {
-    return sortOrder.get(mod.getFullName()) ?? Number.MAX_SAFE_INTEGER;
+function orderByTrending(mods: ThunderstoreMod[], sortOrder: Map<string, number>): ThunderstoreMod[] {
+    const pinned: ThunderstoreMod[] = [];
+    const trending: ThunderstoreMod[] = [];
+    const others: ThunderstoreMod[] = [];
+
+    for (const mod of mods) {
+        const position = sortOrder.get(mod.getFullName());
+        if (mod.isPinned()) {
+            pinned.push(mod);
+        } else if (position === undefined) {
+            others.push(mod);
+        } else {
+            trending[position] = mod;
+        }
+    }
+
+    return [...pinned, ...trending.filter((mod) => mod !== undefined), ...others];
 }
 
 function runSort() {
     const sortDescending = store.state.modFilters.sortDirection === SortDirection.STANDARD;
     const sortBehaviour = store.state.modFilters.sortBehaviour;
-    const sortTrending = store.state.tsMods.sortTrending;
-    const sortNewAndTrending = store.state.tsMods.sortNewAndTrending;
+
+    if (sortBehaviour === SortingStyle.TRENDING || sortBehaviour === SortingStyle.NEW_AND_TRENDING) {
+        const sortOrder = sortBehaviour === SortingStyle.TRENDING
+            ? store.state.tsMods.sortTrending
+            : store.state.tsMods.sortNewAndTrending;
+        const ordered = orderByTrending(store.state.tsMods.mods, sortOrder);
+        sortedMods.value = sortDescending ? ordered : ordered.reverse();
+        runFilter();
+        return;
+    }
+
     const sorted = [...store.state.tsMods.mods];
     sorted.sort((a, b) => {
         let result: boolean;
         switch (sortBehaviour) {
-            case SortingStyle.TRENDING:
-                result = getSortPosition(sortTrending, a) >= getSortPosition(sortTrending, b);
-                break;
-            case SortingStyle.NEW_AND_TRENDING:
-                result = getSortPosition(sortNewAndTrending, a) >= getSortPosition(sortNewAndTrending, b);
-                break;
             case SortingStyle.LAST_UPDATED:
                 result = a.getDateUpdated() < b.getDateUpdated();
                 break;

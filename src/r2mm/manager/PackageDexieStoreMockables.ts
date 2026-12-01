@@ -7,14 +7,14 @@
 
 export interface DexieSortTrending {
     community: string;
-    package_id: string;
+    full_name: string;
     sort_order: number;
     date_fetched: Date;
 }
 
 export interface DexieSortNewAndTrending {
     community: string;
-    package_id: string;
+    full_name: string;
     sort_order: number;
     date_fetched: Date;
 }

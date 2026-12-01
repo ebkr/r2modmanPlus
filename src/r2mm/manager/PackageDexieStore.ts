@@ -44,8 +44,8 @@ class PackageDexieStore extends Dexie {
             packages: '[community+full_name]'
         });
         this.version(4).stores({
-            sort_trending: '[community+package_id]',
-            sort_new_and_trending: '[community+package_id]'
+            sort_trending: '[community+full_name]',
+            sort_new_and_trending: '[community+full_name]'
         });
     }
 }
@@ -166,12 +166,12 @@ export async function getLastPackageListUpdateTime(community: string) {
 
 export async function getSortTrending(community: string): Promise<Map<string, number>> {
     const rows = await db.sort_trending.where({community}).toArray();
-    return new Map(rows.map((row) => [row.package_id, row.sort_order]));
+    return new Map(rows.map((row) => [row.full_name, row.sort_order]));
 }
 
 export async function getSortNewAndTrending(community: string): Promise<Map<string, number>> {
     const rows = await db.sort_new_and_trending.where({community}).toArray();
-    return new Map(rows.map((row) => [row.package_id, row.sort_order]));
+    return new Map(rows.map((row) => [row.full_name, row.sort_order]));
 }
 
 export async function getVersionAsThunderstoreVersion(community: string, packageName: string, versionNumber: string) {
@@ -237,10 +237,10 @@ export async function setLatestPackageListIndex(community: string, hash: string)
     await db.indexHashes.put({community, hash, date_updated: new Date()});
 }
 
-export async function setSortNewAndTrending(community: string, packageIds: string[]) {
+export async function setSortNewAndTrending(community: string, fullNames: string[]) {
     const date_fetched = new Date();
-    const rows: DexieSortNewAndTrending[] = packageIds.map(
-        (package_id, sort_order) => ({community, package_id, sort_order, date_fetched})
+    const rows: DexieSortNewAndTrending[] = fullNames.map(
+        (full_name, sort_order) => ({community, full_name, sort_order, date_fetched})
     );
     await db.transaction('rw', db.sort_new_and_trending, async () => {
         await db.sort_new_and_trending.where({community}).delete();
@@ -248,10 +248,10 @@ export async function setSortNewAndTrending(community: string, packageIds: strin
     });
 }
 
-export async function setSortTrending(community: string, packageIds: string[]) {
+export async function setSortTrending(community: string, fullNames: string[]) {
     const date_fetched = new Date();
-    const rows: DexieSortTrending[] = packageIds.map(
-        (package_id, sort_order) => ({community, package_id, sort_order, date_fetched})
+    const rows: DexieSortTrending[] = fullNames.map(
+        (full_name, sort_order) => ({community, full_name, sort_order, date_fetched})
     );
     await db.transaction('rw', db.sort_trending, async () => {
         await db.sort_trending.where({community}).delete();

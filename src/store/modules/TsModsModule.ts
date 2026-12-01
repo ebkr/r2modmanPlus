@@ -266,7 +266,6 @@ export const TsModsModule = {
                 // the user would be stuck with empty list until a new index hash is
                 // available via the API.
                 if (packageListIndex.isLatest && state.mods.length > 0) {
-                    await dispatch('updateTrendingOrder');
                     await dispatch('updateModsLastUpdated');
                 } else {
                     commit('setThunderstoreModListUpdateStatus', 'processingModList');
@@ -286,10 +285,8 @@ export const TsModsModule = {
             const packageIndexUrl = transformPackageUrl(rootState.activeGame.thunderstoreUrl);
             const indexUrl = CdnProvider.addCdnQueryParameter(packageIndexUrl);
             const options = {attempts: 5, interval: 2000, throwLastErrorAsIs: true};
-            const [index] = await Promise.all([
-                retry(() => fetchAndProcessBlobFile(indexUrl, {computeHash: true}), options),
-                dispatch('fetchAndCacheTrendingOrder'),
-            ]);
+            dispatch('fetchAndCacheTrendingOrder');
+            const index = await retry(() => fetchAndProcessBlobFile(indexUrl, {computeHash: true}), options);
 
             if (!isStringArray(index.content)) {
                 throw new Error('Received invalid chunk index from API');
@@ -306,13 +303,14 @@ export const TsModsModule = {
             return {content: index.content, hash: index.hash, isLatest};
         },
 
-        async fetchAndCacheTrendingOrder({rootState}): Promise<void> {
+        async fetchAndCacheTrendingOrder({dispatch, rootState}): Promise<void> {
             const game = rootState.activeGame;
 
             try {
                 const trendingOrder = await fetchCommunityTrendingOrder(game);
                 await PackageDb.setSortTrending(game.internalFolderName, trendingOrder.trending);
                 await PackageDb.setSortNewAndTrending(game.internalFolderName, trendingOrder.newAndTrending);
+                await dispatch('updateTrendingOrder');
             } catch {
                 return;
             }
