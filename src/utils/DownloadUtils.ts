@@ -82,6 +82,10 @@ export function generateProgressPercentage(currentProgress: number, targetProgre
     return Math.max(0, Math.min(100, percentage));
 }
 
+export function downloadToTemporaryFile(url: string, onProgress: (downloadedBytes: number) => void): Promise<string> {
+    return window.download.downloadToTemporaryFile(url, path.join(PathResolver.MOD_ROOT, 'cache'), onProgress);
+}
+
 export function statusIsDownloadOrExtract(status: DownloadStatusEnum): boolean {
     return status === DownloadStatusEnum.DOWNLOADING || status === DownloadStatusEnum.EXTRACTING || status === DownloadStatusEnum.EXTRACTED;
 }
