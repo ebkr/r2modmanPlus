@@ -7,11 +7,16 @@ import { pipeline } from 'stream/promises';
 import type { ReadableStream as NodeReadableStream } from 'stream/web';
 
 const PROGRESS_INTERVAL_MS = 100;
+const TEMPORARY_FILE_EXTENSION = '.tmp';
+
+const orphanedFileRemovals = new Map<string, Promise<void>>();
 
 export function hookDownloadIpc(browserWindow: BrowserWindow) {
     ipcMain.handle('download:toTemporaryFile', async (event, downloadId: number, url: string, directory: string) => {
+        directory = path.resolve(directory);
         await fs.promises.mkdir(directory, { recursive: true });
-        const temporaryFile = path.join(directory, `${randomUUID()}.tmp`);
+        await removeOrphanedTemporaryFilesOnce(directory);
+        const temporaryFile = path.join(directory, `${randomUUID()}${TEMPORARY_FILE_EXTENSION}`);
 
         let downloadedBytes = 0;
         let lastProgressTime = 0;
@@ -55,4 +60,21 @@ export function hookDownloadIpc(browserWindow: BrowserWindow) {
             throw e;
         }
     });
+}
+
+function removeOrphanedTemporaryFilesOnce(directory: string): Promise<void> {
+    let removal = orphanedFileRemovals.get(directory);
+    if (removal === undefined) {
+        removal = removeTemporaryFiles(directory).catch(() => undefined);
+        orphanedFileRemovals.set(directory, removal);
+    }
+    return removal;
+}
+
+async function removeTemporaryFiles(directory: string): Promise<void> {
+    for (const entry of await fs.promises.readdir(directory, { withFileTypes: true })) {
+        if (entry.isFile() && entry.name.endsWith(TEMPORARY_FILE_EXTENSION)) {
+            await fs.promises.rm(path.join(directory, entry.name), { force: true }).catch(() => undefined);
+        }
+    }
 }
