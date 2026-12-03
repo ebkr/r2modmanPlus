@@ -96,6 +96,18 @@ function bumpExactMatches(mods: ThunderstoreMod[], query: string): ThunderstoreM
     return [...relevanceMatches, ...others];
 }
 
+/**
+ * Creates a sorted array of trending mods based on their sort selection
+ *
+ * Three distinct arrays are used and aggregated accordingly.
+ * - We need to keep pinned mods at the top, sort is just ordinary "Relevance" based.
+ * - Trending are inserted based on their position in the sortOrder map.
+ * - Others are appended at the end, their order is unchanged from the default order (Relevance again).
+ *
+ * @param mods A list of thunderstore mods
+ * @param sortOrder Map of sorted mods based on trending response in state
+ * @returns A sorted map according to trend results.
+ */
 function orderByTrending(mods: ThunderstoreMod[], sortOrder: Map<string, number>): ThunderstoreMod[] {
     const pinned: ThunderstoreMod[] = [];
     const trending: ThunderstoreMod[] = [];
@@ -123,6 +135,7 @@ function runSort() {
         const sortOrder = sortBehaviour === SortingStyle.TRENDING
             ? store.state.tsMods.sortTrending
             : store.state.tsMods.sortNewAndTrending;
+
         const ordered = orderByTrending(store.state.tsMods.mods, sortOrder);
         sortedMods.value = sortDescending ? ordered : ordered.reverse();
         runFilter();
