@@ -44,7 +44,12 @@ function runFilter() {
         result = result.filter(x => filterAll.every(c => x.getCategories().includes(c)));
     }
 
-    if (store.state.modFilters.sortBehaviour === SortingStyle.RELEVANCE) {
+    const sortBehaviour = store.state.modFilters.sortBehaviour;
+    if (
+        sortBehaviour === SortingStyle.TRENDING
+        || sortBehaviour === SortingStyle.NEW_AND_TRENDING
+        || sortBehaviour === SortingStyle.RELEVANCE
+    ) {
         result = bumpExactMatches(result, searchFilter.value.trim().toLowerCase());
     }
 
@@ -91,9 +96,52 @@ function bumpExactMatches(mods: ThunderstoreMod[], query: string): ThunderstoreM
     return [...relevanceMatches, ...others];
 }
 
+/**
+ * Creates a sorted array of trending mods based on their sort selection
+ *
+ * Three distinct arrays are used and aggregated accordingly.
+ * - We need to keep pinned mods at the top, sort is just ordinary "Relevance" based.
+ * - Trending are inserted based on their position in the sortOrder map.
+ * - Others are appended at the end, their order is unchanged from the default order (Relevance again).
+ *
+ * @param mods A list of thunderstore mods
+ * @param sortOrder Map of sorted mods based on trending response in state
+ * @returns A sorted map according to trend results.
+ */
+function orderByTrending(mods: ThunderstoreMod[], sortOrder: Map<string, number>): ThunderstoreMod[] {
+    const pinned: ThunderstoreMod[] = [];
+    const trending: ThunderstoreMod[] = [];
+    const others: ThunderstoreMod[] = [];
+
+    for (const mod of mods) {
+        const position = sortOrder.get(mod.getFullName());
+        if (mod.isPinned()) {
+            pinned.push(mod);
+        } else if (position === undefined) {
+            others.push(mod);
+        } else {
+            trending[position] = mod;
+        }
+    }
+
+    return [...pinned, ...trending.filter((mod) => mod !== undefined), ...others];
+}
+
 function runSort() {
     const sortDescending = store.state.modFilters.sortDirection === SortDirection.STANDARD;
     const sortBehaviour = store.state.modFilters.sortBehaviour;
+
+    if (sortBehaviour === SortingStyle.TRENDING || sortBehaviour === SortingStyle.NEW_AND_TRENDING) {
+        const sortOrder = sortBehaviour === SortingStyle.TRENDING
+            ? store.state.tsMods.sortTrending
+            : store.state.tsMods.sortNewAndTrending;
+
+        const ordered = orderByTrending(store.state.tsMods.mods, sortOrder);
+        sortedMods.value = sortDescending ? ordered : ordered.reverse();
+        runFilter();
+        return;
+    }
+
     const sorted = [...store.state.tsMods.mods];
     sorted.sort((a, b) => {
         let result: boolean;
@@ -125,6 +173,8 @@ watch([
         () => store.state.modFilters.sortDirection,
         () => store.state.modFilters.sortBehaviour,
         () => store.state.tsMods.mods,
+        () => store.state.tsMods.sortTrending,
+        () => store.state.tsMods.sortNewAndTrending,
     ],
     runSort,
     { immediate: true }
