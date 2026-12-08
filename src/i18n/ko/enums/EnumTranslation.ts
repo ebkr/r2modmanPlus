@@ -18,6 +18,8 @@ export const EnumTranslation: EnumMessageFormat = {
         LAST: '맨 아래로',
     },
     sortingStyle: {
+        TRENDING: '인기 급상승',
+        NEW_AND_TRENDING: '신규 인기 급상승',
         RELEVANCE: '관련성',
         LAST_UPDATED: '최신순',
         ALPHABETICAL: '알파벳순',

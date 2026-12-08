@@ -8,6 +8,7 @@ import ThunderstoreMod from '../../model/ThunderstoreMod';
 import VersionNumber from '../../model/VersionNumber';
 import CdnProvider from '../../providers/generic/connection/CdnProvider';
 import * as PackageDb from '../../r2mm/manager/PackageDexieStore';
+import { fetchCommunityTrendingOrder } from '../../r2mm/trending/TrendingOrder';
 import { isEmptyArray, isStringArray } from '../../utils/ArrayUtils';
 import { retry } from '../../utils/Common';
 import { Deprecations } from '../../utils/Deprecations';
@@ -27,6 +28,8 @@ export interface State {
     isThunderstoreModListUpdateInProgress: boolean;
     mods: ThunderstoreMod[];
     modsLastUpdated?: Date | undefined;
+    sortNewAndTrending: Map<string, number>;
+    sortTrending: Map<string, number>;
     thunderstoreModListUpdateError: Error|undefined;
     thunderstoreModListUpdateProgress: number|undefined;
     thunderstoreModListUpdateStatus: string;
@@ -71,6 +74,10 @@ export const TsModsModule = {
         mods: [],
         /*** When was the mod list last refreshed from the API? */
         modsLastUpdated: undefined,
+        /*** Position of each new and trending mod for the current active game */
+        sortNewAndTrending: new Map<string, number>(),
+        /*** Position of each trending mod for the current active game */
+        sortTrending: new Map<string, number>(),
         /*** Error shown on UI after mod list refresh fails */
         thunderstoreModListUpdateError: undefined,
         /*** Progress percentage of package list chunk fetch */
@@ -145,6 +152,8 @@ export const TsModsModule = {
             state.deprecated = new Map<string, boolean>();
             state.mods = [];
             state.modsLastUpdated = undefined;
+            state.sortNewAndTrending = new Map<string, number>();
+            state.sortTrending = new Map<string, number>();
             state.thunderstoreModListUpdateError = undefined;
             state.thunderstoreModListUpdateProgress = undefined;
             state.thunderstoreModListUpdateStatus = '';
@@ -168,6 +177,12 @@ export const TsModsModule = {
         },
         setModsLastUpdated(state, payload: Date|undefined) {
             state.modsLastUpdated = payload;
+        },
+        setSortNewAndTrending(state, payload: Map<string, number>) {
+            state.sortNewAndTrending = markRaw(payload);
+        },
+        setSortTrending(state, payload: Map<string, number>) {
+            state.sortTrending = markRaw(payload);
         },
         setExclusions(state, payload: string|string[]) {
             const exclusions_ = Array.isArray(payload) ? payload : payload.split('\n');
@@ -266,10 +281,11 @@ export const TsModsModule = {
             }
         },
 
-        async fetchPackageListIndex({rootState}): Promise<PackageListIndex> {
+        async fetchPackageListIndex({dispatch, rootState}): Promise<PackageListIndex> {
             const packageIndexUrl = transformPackageUrl(rootState.activeGame.thunderstoreUrl);
             const indexUrl = CdnProvider.addCdnQueryParameter(packageIndexUrl);
             const options = {attempts: 5, interval: 2000, throwLastErrorAsIs: true};
+            dispatch('fetchAndCacheTrendingOrder');
             const index = await retry(() => fetchAndProcessBlobFile(indexUrl, {computeHash: true}), options);
 
             if (!isStringArray(index.content)) {
@@ -285,6 +301,19 @@ export const TsModsModule = {
             const community = rootState.activeGame.internalFolderName;
             const isLatest = await PackageDb.isLatestPackageListIndex(community, index.hash);
             return {content: index.content, hash: index.hash, isLatest};
+        },
+
+        async fetchAndCacheTrendingOrder({dispatch, rootState}): Promise<void> {
+            const game = rootState.activeGame;
+
+            try {
+                const trendingOrder = await fetchCommunityTrendingOrder(game);
+                await PackageDb.setSortTrending(game.internalFolderName, trendingOrder.trending);
+                await PackageDb.setSortNewAndTrending(game.internalFolderName, trendingOrder.newAndTrending);
+                await dispatch('updateTrendingOrder');
+            } catch {
+                return;
+            }
         },
 
         async fetchAndCachePackageListChunks(
@@ -417,11 +446,20 @@ export const TsModsModule = {
         },
 
         async updateMods({commit, dispatch, rootState}) {
+            await dispatch('updateTrendingOrder');
             const modList = await PackageDb.getPackagesAsThunderstoreMods(rootState.activeGame.internalFolderName);
             commit('setMods', modList);
             commit('updateDeprecated', modList);
             commit('clearModCache');
             await dispatch('updateModsLastUpdated');
+        },
+
+        async updateTrendingOrder({commit, rootState}) {
+            const community = rootState.activeGame.internalFolderName;
+            const sortTrending = await PackageDb.getSortTrending(community);
+            const sortNewAndTrending = await PackageDb.getSortNewAndTrending(community);
+            commit('setSortTrending', sortTrending);
+            commit('setSortNewAndTrending', sortNewAndTrending);
         },
 
         async updateModsLastUpdated({commit, rootState}) {
