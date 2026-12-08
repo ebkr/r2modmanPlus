@@ -8421,25 +8421,25 @@
         },
         "categories": {
           "act-i": {
-            "label": "Act I"
+            "label": "Act I Compatible"
           },
           "act-ii": {
-            "label": "Act II"
+            "label": "Act II Compatible"
           },
           "act-iii": {
-            "label": "Act III"
+            "label": "Act III Compatible"
           },
           "kaycees-mod": {
-            "label": "Kaycee's Mod"
+            "label": "Kaycee's Mod Compatible"
           },
           "magmod-addons": {
-            "label": "Magnificus Mod"
+            "label": "Magnificus Mod Compatible"
           },
           "grimoramod-addons": {
-            "label": "Grimora Mod"
+            "label": "Grimora Mod Compatible"
           },
           "p03-kcm-addons": {
-            "label": "P03 In Kaycee's Mod"
+            "label": "P03 In Kaycee's Mod Compatible"
           },
           "cards": {
             "label": "Cards"
@@ -8490,7 +8490,7 @@
             "label": "Libraries"
           },
           "tools": {
-            "label": "Tools"
+            "label": "Developer Tools"
           },
           "tweaks": {
             "label": "Tweaks"
@@ -8507,76 +8507,94 @@
         },
         "sections": {
           "mods": {
-            "name": "All Mods",
+            "name": "Mods",
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "act-i": {
-            "name": "Act I",
+            "name": "Act I Mods",
             "requireCategories": [
               "act-i"
             ],
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "act-ii": {
-            "name": "Act II",
+            "name": "Act II Mods",
             "requireCategories": [
               "act-ii"
             ],
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "act-iii": {
-            "name": "Act III",
+            "name": "Act III Mods",
             "requireCategories": [
               "act-iii"
             ],
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "kaycees-mod": {
-            "name": "Kaycee's Mod",
+            "name": "Kaycee's Mod Addons",
             "requireCategories": [
               "kaycees-mod"
             ],
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "magmod-addons": {
-            "name": "Magnificus Mod",
+            "name": "Magnificus Mod Addons",
             "requireCategories": [
               "magmod-addons"
             ],
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "grimoramod-addons": {
-            "name": "Grimora Mod",
+            "name": "Grimora Mod Addons",
             "requireCategories": [
               "grimoramod-addons"
             ],
             "excludeCategories": [
               "modpacks",
-              "tools"
+              "tools",
+              "ai-generated"
             ]
           },
           "p03-kcm-addons": {
-            "name": "P03 In Kaycee's Mod",
+            "name": "P03 In Kaycee's Mod Addons",
             "requireCategories": [
               "p03-kcm-addons"
+            ],
+            "excludeCategories": [
+              "modpacks",
+              "tools",
+              "ai-generated"
+            ]
+          },
+          "ai-gen-mods": {
+            "name": "AI Generated Mods",
+            "requireCategories": [
+              "ai-generated"
             ],
             "excludeCategories": [
               "modpacks",
@@ -8590,13 +8608,18 @@
               "libraries"
             ],
             "excludeCategories": [
-              "modpacks"
+              "modpacks",
+              "ai-generated"
             ]
           },
           "modpacks": {
             "name": "Modpacks",
             "requireCategories": [
               "modpacks"
+            ],
+            "excludeCategories": [
+              "tools",
+              "ai-generated"
             ]
           }
         },
@@ -18238,6 +18261,9 @@
           },
           "ai-generated": {
             "label": "AI Generated"
+          },
+          "translation": {
+            "label": "Translation"
           }
         },
         "sections": {
@@ -19576,7 +19602,14 @@
         },
         "sections": {
           "mods": {
-            "name": "Mods",
+            "name": "Mods (Excluding AI)",
+            "excludeCategories": [
+              "modpacks",
+              "ai-generated"
+            ]
+          },
+          "mods-including-ai": {
+            "name": "Mods (Including AI)",
             "excludeCategories": [
               "modpacks"
             ]
@@ -21300,6 +21333,134 @@
         "shortDescription": "Embody your inner power-tripping TSA agent and hunt down other players attempting to blend in and smuggle contraband past you. Control the crowd and your problematic K9 with authoritative voice commands, and use \"compliance devices\" to apprehend smugglers making mischief or hiding in plain sight."
       }
     },
+    "alterum": {
+      "uuid": "4df5d33c-826e-48e8-9dc7-073970c2ab74",
+      "label": "alterum",
+      "meta": {
+        "displayName": "Alterum",
+        "iconUrl": "alterum/alterum-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "4424420"
+            }
+          ],
+          "steamFolderName": "Alterum",
+          "dataFolderName": "Alterum_Data",
+          "exeNames": [
+            "Alterum.exe"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "Alterum",
+            "iconUrl": "alterum/alterum-cover-360x480.webp"
+          },
+          "settingsIdentifier": "Alterum",
+          "internalFolderName": "Alterum",
+          "packageIndex": "https://thunderstore.io/c/alterum/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Alterum",
+        "listed": true,
+        "meta": {
+          "icon": "alterum/alterum-icon-192x192.webp",
+          "cover": "alterum/alterum-cover-360x480.webp",
+          "background": "alterum/alterum-bg-1920x1080.webp",
+          "hero": "alterum/alterum-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack_IL2CPP"
+        ],
+        "shortDescription": "A multiplayer social deduction horror where spells are spoken aloud. One of you is altered. Cast magic with your voice, hunt the traitor, survive the ritual. Every word can save - or kill."
+      }
+    },
     "among-us-3d": {
       "uuid": "ba539e3f-9761-4e3a-b124-93128ae9f45d",
       "label": "among-us-3d",
@@ -22929,6 +23090,124 @@
           "BepInEx-BepInExPack_IL2CPP"
         ],
         "shortDescription": "Hang out and get lost with close friends in a big world. A cooperative online walker-talker from the creators of Untitled Goose Game."
+      }
+    },
+    "bigfoot": {
+      "uuid": "9fc62cc8-f151-43ca-b5ec-adc48ae21931",
+      "label": "bigfoot",
+      "meta": {
+        "displayName": "BIGFOOT",
+        "iconUrl": "bigfoot/bigfoot-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "509980"
+            }
+          ],
+          "steamFolderName": "BigfootContent",
+          "dataFolderName": "Bigfoot",
+          "exeNames": [
+            "Bigfoot.exe"
+          ],
+          "packageLoader": "shimloader",
+          "meta": {
+            "displayName": "BIGFOOT",
+            "iconUrl": "bigfoot/bigfoot-cover-360x480.webp"
+          },
+          "settingsIdentifier": "Bigfoot",
+          "internalFolderName": "Bigfoot",
+          "packageIndex": "https://thunderstore.io/c/bigfoot/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "shimloader/mod",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/pak",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/cfg",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/overlay",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "BIGFOOT",
+        "listed": true,
+        "meta": {
+          "icon": "bigfoot/bigfoot-icon-192x192.webp",
+          "cover": "bigfoot/bigfoot-cover-360x480.webp",
+          "background": "bigfoot/bigfoot-bg-1920x1080.webp",
+          "hero": "bigfoot/bigfoot-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "Thunderstore-unreal_shimloader"
+        ],
+        "shortDescription": "You are a Bigfoot hunter with an important mission: to put an end to rumours once and for all and prove to yourself that Bigfoot is not just a myth or an invention of the mind...",
+        "discordUrl": "https://discord.gg/jVxWkWmcC"
       }
     },
     "block-story": {
@@ -28397,6 +28676,143 @@
         "autolistPackageIds": []
       }
     },
+    "for-the-king-ii": {
+      "uuid": "76101652-9861-4799-9033-87543a039672",
+      "label": "for-the-king-ii",
+      "meta": {
+        "displayName": "For The King II",
+        "iconUrl": "for-the-king-ii/for-the-king-ii-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "1676840"
+            },
+            {
+              "platform": "xbox-game-pass",
+              "identifier": "CurveDigital.ForTheKingII"
+            }
+          ],
+          "steamFolderName": "For The King II",
+          "dataFolderName": "For The King II_Data",
+          "exeNames": [
+            "For The King II.exe"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "For The King II",
+            "iconUrl": "for-the-king-ii/for-the-king-ii-cover-360x480.webp"
+          },
+          "settingsIdentifier": "ForTheKingII",
+          "internalFolderName": "ForTheKingII",
+          "packageIndex": "https://thunderstore.io/c/for-the-king-ii/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [
+            "FTK2",
+            "FTK II",
+            "For The King 2"
+          ],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "For The King II",
+        "listed": true,
+        "meta": {
+          "icon": "for-the-king-ii/for-the-king-ii-icon-192x192.webp",
+          "cover": "for-the-king-ii/for-the-king-ii-cover-360x480.webp",
+          "background": "for-the-king-ii/for-the-king-ii-bg-1920x1080.webp",
+          "hero": "for-the-king-ii/for-the-king-ii-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "wikiUrl": "https://fortheking.wiki.gg/wiki/For_The_King_II_(game)",
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack"
+        ],
+        "shortDescription": "Battle against Fahrul's tyrannical Queen alone or as a party of four players in the sequel to For The King, the massively popular turn-based roguelite tabletop RPG. Will you unravel the once beloved Queen's terrible secret?"
+      }
+    },
     "forsaken-frontiers": {
       "uuid": "8f216ccf-ed2e-4158-a09f-a60bc9586f25",
       "label": "forsaken-frontiers",
@@ -29103,6 +29519,130 @@
           "BepInEx-BepInExPack"
         ],
         "shortDescription": "A game I made for a certain kind of person. To hurt them."
+      }
+    },
+    "goat-simulator-3": {
+      "uuid": "83820ccd-3622-4abc-af28-ed12e3ebd9f6",
+      "label": "goat-simulator-3",
+      "meta": {
+        "displayName": "Goat Simulator 3",
+        "iconUrl": "goat-simulator-3/goat-simulator-3-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "850190"
+            },
+            {
+              "platform": "epic-games-store",
+              "identifier": "69f916aead6e4947aa3587ea234268be"
+            }
+          ],
+          "steamFolderName": "Goat Simulator 3",
+          "dataFolderName": "Goat2",
+          "exeNames": [
+            "Goat2.exe"
+          ],
+          "packageLoader": "shimloader",
+          "meta": {
+            "displayName": "Goat Simulator 3",
+            "iconUrl": "goat-simulator-3/goat-simulator-3-cover-360x480.webp"
+          },
+          "settingsIdentifier": "GoatSimulator3",
+          "internalFolderName": "GoatSimulator3",
+          "packageIndex": "https://thunderstore.io/c/goat-simulator-3/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [
+            "GS3",
+            "Goat Sim 3"
+          ],
+          "installRules": [
+            {
+              "route": "shimloader/mod",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/pak",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/cfg",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/overlay",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Goat Simulator 3",
+        "listed": true,
+        "meta": {
+          "icon": "goat-simulator-3/goat-simulator-3-icon-192x192.webp",
+          "cover": "goat-simulator-3/goat-simulator-3-cover-360x480.webp",
+          "background": "goat-simulator-3/goat-simulator-3-bg-1920x1080.webp",
+          "hero": "goat-simulator-3/goat-simulator-3-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "Thunderstore-unreal_shimloader"
+        ],
+        "shortDescription": "Pilgor's baaack! Gather your herd and venture forth into Goat Simulator 3; an all-new (at least on Steam), totally realistic, sandbox farmyard experience. Invite up to three friends in local or online co-op, create carnage as a team, or compete in mini-games and then not be friends anymore."
       }
     },
     "goblin-buster": {
@@ -29822,6 +30362,134 @@
         "shortDescription": "The most inaccurate medieval cemetery sim is back! Restore The Town, manage the graveyard, automate production, lead your undead army into battle and turn the zombie problem into a thriving business! Graveyard Keeper 2 is the grotesque sequel that's deeper than six feet, and more unhinged than ever!"
       }
     },
+    "graveyard-orbit": {
+      "uuid": "f48f6de4-30d8-4cc7-8bd7-3f3579108ca4",
+      "label": "graveyard-orbit",
+      "meta": {
+        "displayName": "Graveyard Orbit",
+        "iconUrl": "graveyard-orbit/graveyard-orbit-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "4654120"
+            }
+          ],
+          "steamFolderName": "Graveyard Orbit",
+          "dataFolderName": "GraveyardOrbit_Data",
+          "exeNames": [
+            "GraveyardOrbit.exe"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "Graveyard Orbit",
+            "iconUrl": "graveyard-orbit/graveyard-orbit-cover-360x480.webp"
+          },
+          "settingsIdentifier": "GraveyardOrbit",
+          "internalFolderName": "GraveyardOrbit",
+          "packageIndex": "https://thunderstore.io/c/graveyard-orbit/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Graveyard Orbit",
+        "listed": true,
+        "meta": {
+          "icon": "graveyard-orbit/graveyard-orbit-icon-192x192.webp",
+          "cover": "graveyard-orbit/graveyard-orbit-cover-360x480.webp",
+          "background": "graveyard-orbit/graveyard-orbit-bg-1920x1080.webp",
+          "hero": "graveyard-orbit/graveyard-orbit-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack"
+        ],
+        "shortDescription": "A relaxing space mining incremental. Build your own ship. Clean up the galaxy’s wreckage, piece by piece. Cash in your haul for parts and upgrades. Enjoy the quiet satisfaction of leaving nothing behind."
+      }
+    },
     "grey-hack": {
       "uuid": "40ea6b48-e390-42f9-9454-d49ade3212eb",
       "label": "grey-hack",
@@ -30330,6 +30998,134 @@
           "BepInEx-BepInExPack_IL2CPP"
         ],
         "shortDescription": "\"Gunman Contracts - Stand Alone\" is an intense, action-movie inspired single player shooter created for VR and Non-VR. As a professional hitman, take on ruthless forces in the criminal underworld - one contract at a time."
+      }
+    },
+    "hands-over": {
+      "uuid": "3de2cc7e-2dff-477f-a2c9-4efefad076d9",
+      "label": "hands-over",
+      "meta": {
+        "displayName": "HANDS OVER",
+        "iconUrl": "hands-over/hands-over-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "4661070"
+            }
+          ],
+          "steamFolderName": "HANDS OVER",
+          "dataFolderName": "Hands Over_Data",
+          "exeNames": [
+            "Hands Over.exe"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "HANDS OVER",
+            "iconUrl": "hands-over/hands-over-cover-360x480.webp"
+          },
+          "settingsIdentifier": "HandsOver",
+          "internalFolderName": "HandsOver",
+          "packageIndex": "https://thunderstore.io/c/hands-over/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "HANDS OVER",
+        "listed": true,
+        "meta": {
+          "icon": "hands-over/hands-over-icon-192x192.webp",
+          "cover": "hands-over/hands-over-cover-360x480.webp",
+          "background": "hands-over/hands-over-bg-1920x1080.webp",
+          "hero": "hands-over/hands-over-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack_IL2CPP"
+        ],
+        "shortDescription": "HANDS OVER is a 5-player co-op horror game where harmless challenges become cruel tests of luck and nerve. Bluff, sabotage your friends, play dirty, and stay at the table longer than anyone else."
       }
     },
     "harvest-moon-64-recompiled": {
@@ -32100,6 +32896,137 @@
         "shortDescription": "Team up with your friends and build a thriving trade empire in this CO-OP strategy and economy simulation set on a lively island. Begin with a small market, share tasks, manage production chains, raise livestock, and dominate the economy together through changing seasons and dynamic festivals!"
       }
     },
+    "jousting-around": {
+      "uuid": "381fa2b3-81c8-453a-b672-963a0aa832e1",
+      "label": "jousting-around",
+      "meta": {
+        "displayName": "Jousting Around",
+        "iconUrl": "jousting-around/jousting-around-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "4983950"
+            }
+          ],
+          "steamFolderName": "Jousting Around",
+          "dataFolderName": "Jousting Around_Data",
+          "exeNames": [
+            "Jousting Around.exe",
+            "Jousting Around.app",
+            "Jousting Around.x86_64"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "Jousting Around",
+            "iconUrl": "jousting-around/jousting-around-cover-360x480.webp"
+          },
+          "settingsIdentifier": "JoustingAround",
+          "internalFolderName": "JoustingAround",
+          "packageIndex": "https://thunderstore.io/c/jousting-around/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Jousting Around",
+        "listed": true,
+        "meta": {
+          "icon": "jousting-around/jousting-around-icon-192x192.webp",
+          "cover": "jousting-around/jousting-around-cover-360x480.webp",
+          "background": "jousting-around/jousting-around-bg-1920x1080.webp",
+          "hero": "jousting-around/jousting-around-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "discordUrl": "https://discord.gg/XnfR3Nk9WM",
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack"
+        ],
+        "shortDescription": "Challenge your friends to chaotic horseback combat where every limb can be severed. Master independent arm controls to strike, block, and send opponents flying."
+      }
+    },
     "jump-scare-mansion": {
       "uuid": "bd792010-c61e-454a-bf51-b3c28243e14f",
       "label": "jump-scare-mansion",
@@ -33010,6 +33937,139 @@
           "BepInEx-BepInExPack"
         ],
         "shortDescription": "Incremental roguelite with infinite progression. Collect powerful artifacts, gather crystals, and scale your stats to absurd levels. Let auto-play handle the grind anytime—even while you're away. New in Ver. 1.1: Drones, a new loot-hunting system!"
+      }
+    },
+    "little-witch-in-the-woods": {
+      "uuid": "d623d6ce-2c0e-4a0c-8862-a08e2f86b6c6",
+      "label": "little-witch-in-the-woods",
+      "meta": {
+        "displayName": "Little Witch in the Woods",
+        "iconUrl": "little-witch-in-the-woods/little-witch-in-the-woods-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "1594940"
+            }
+          ],
+          "steamFolderName": "Little Witch in the Woods",
+          "dataFolderName": "LWIW_Data",
+          "exeNames": [
+            "LWIW.exe",
+            "LWIW.app"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "Little Witch in the Woods",
+            "iconUrl": "little-witch-in-the-woods/little-witch-in-the-woods-cover-360x480.webp"
+          },
+          "settingsIdentifier": "LittleWitchInTheWoods",
+          "internalFolderName": "LittleWitchInTheWoods",
+          "packageIndex": "https://thunderstore.io/c/little-witch-in-the-woods/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [
+            "LWIW"
+          ],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Little Witch in the Woods",
+        "listed": true,
+        "meta": {
+          "icon": "little-witch-in-the-woods/little-witch-in-the-woods-icon-192x192.webp",
+          "cover": "little-witch-in-the-woods/little-witch-in-the-woods-cover-360x480.webp",
+          "background": "little-witch-in-the-woods/little-witch-in-the-woods-bg-1920x1080.webp",
+          "hero": "little-witch-in-the-woods/little-witch-in-the-woods-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "wikiUrl": "https://littlewitchinthewoods.wiki.gg/",
+        "discordUrl": "https://discord.gg/uxYMxYUSwj",
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack"
+        ],
+        "shortDescription": "Little Witch in the Woods tells the story of Ellie, an apprentice witch. Explore the mystical forest, help the charming residents, and experience the daily life of the witch."
       }
     },
     "lizards-must-die": {
@@ -37781,6 +38841,127 @@
         ]
       }
     },
+    "permafrost": {
+      "uuid": "84726a6d-8b2b-432a-9b80-e1172d28a2b0",
+      "label": "permafrost",
+      "meta": {
+        "displayName": "Permafrost",
+        "iconUrl": "permafrost/permafrost-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "2254990"
+            },
+            {
+              "platform": "other",
+              "identifier": null
+            }
+          ],
+          "steamFolderName": "Permafrost",
+          "dataFolderName": "Permafrost",
+          "exeNames": [
+            "Permafrost.exe"
+          ],
+          "packageLoader": "shimloader",
+          "meta": {
+            "displayName": "Permafrost",
+            "iconUrl": "permafrost/permafrost-cover-360x480.webp"
+          },
+          "settingsIdentifier": "Permafrost",
+          "internalFolderName": "Permafrost",
+          "packageIndex": "https://thunderstore.io/c/permafrost/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "shimloader/mod",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/pak",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/cfg",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            },
+            {
+              "route": "shimloader/overlay",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Permafrost",
+        "listed": true,
+        "meta": {
+          "icon": "permafrost/permafrost-icon-192x192.webp",
+          "cover": "permafrost/permafrost-cover-360x480.webp",
+          "background": "permafrost/permafrost-bg-1920x1080.webp",
+          "hero": "permafrost/permafrost-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "Thunderstore-unreal_shimloader"
+        ],
+        "shortDescription": "Permafrost is a story-driven survival sandbox set in a frozen, post-apocalyptic world. Discover a vast lore-rich open world, alone or in co-op with up to 4 players. Explore, scavenge, craft, and build a network of shelters to outlast the cold."
+      }
+    },
     "phasmophobia": {
       "uuid": "59abf0d2-1f59-4378-897e-2b4c94c87245",
       "label": "phasmophobia",
@@ -38189,6 +39370,70 @@
           "LavaGang-MelonLoader"
         ],
         "shortDescription": "In this online horror co-op, you play as a scrappy goblin, scavenging dungeons, dodging traps, and fleeing monsters to feed the Goblin King-Queen. Team up with goblin pals, or go rogue, as you dive deep and cause chaos! Fail to feed them, and you might be the next meal!"
+      }
+    },
+    "pokemon-snap-recompiled": {
+      "uuid": "aeb2c5f0-fbe6-45dc-8a31-5594f813501c",
+      "label": "pokemon-snap-recompiled",
+      "meta": {
+        "displayName": "Pokémon Snap: Recompiled",
+        "iconUrl": "pokemon-snap-recompiled/pokemon-snap-recompiled-cover-360x480.webp"
+      },
+      "distributions": [
+        {
+          "platform": "other",
+          "identifier": null
+        }
+      ],
+      "r2modman": null,
+      "thunderstore": {
+        "displayName": "Pokémon Snap: Recompiled",
+        "listed": true,
+        "meta": {
+          "icon": "pokemon-snap-recompiled/pokemon-snap-recompiled-icon-192x192.webp",
+          "cover": "pokemon-snap-recompiled/pokemon-snap-recompiled-cover-360x480.webp",
+          "background": "pokemon-snap-recompiled/pokemon-snap-recompiled-bg-1920x1080.webp",
+          "hero": "pokemon-snap-recompiled/pokemon-snap-recompiled-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "wikiUrl": "https://hackmd.io/fMDiGEJ9TBSjomuZZOgzNg",
+        "shortDescription": "Native Windows, Linux, macOS and Android (beta) port of Pokémon Snap (N64) by static recompilation. Plays like the cartridge by default; every enhancement is opt-in. Bring your own dump; no game data is included."
       }
     },
     "project-arrhythmia": {
@@ -39448,6 +40693,71 @@
         "shortDescription": "Adventure with friends in a beautiful world of wonder and fantastic creatures. Build, craft, farm and fish, as you raise and breed amazing pet companions!"
       }
     },
+    "rebellion-2": {
+      "uuid": "3a40fbb5-b754-4c5b-a7e8-964483727061",
+      "label": "rebellion-2",
+      "meta": {
+        "displayName": "Rebellion 2",
+        "iconUrl": "rebellion-2/rebellion-2-cover-360x480.webp"
+      },
+      "distributions": [
+        {
+          "platform": "other",
+          "identifier": null
+        }
+      ],
+      "r2modman": null,
+      "thunderstore": {
+        "displayName": "Rebellion 2",
+        "listed": true,
+        "meta": {
+          "icon": "rebellion-2/rebellion-2-icon-192x192.webp",
+          "cover": "rebellion-2/rebellion-2-cover-360x480.webp",
+          "background": "rebellion-2/rebellion-2-bg-1920x1080.webp",
+          "hero": "rebellion-2/rebellion-2-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "wikiUrl": "https://github.com/davidadas/rebellion2/blob/master/Docs/Modding/Index.md",
+        "discordUrl": "https://swrebellion.link/discord",
+        "shortDescription": "An open-source remake of the 1998 strategy game Star Wars: Rebellion, built with Unity and the improvements we have always wanted."
+      }
+    },
     "reskate": {
       "uuid": "62550834-f3d6-4d6e-97c5-7a1bb10f9cf2",
       "label": "reskate",
@@ -39699,6 +41009,71 @@
         "discordUrl": "https://discord.gg/vCDJK9xyvm",
         "wikiUrl": "https://modding.resonite.net",
         "autolistPackageIds": []
+      }
+    },
+    "restreet": {
+      "uuid": "187f1a28-0452-4ccb-968e-60b08962b1cb",
+      "label": "restreet",
+      "meta": {
+        "displayName": "ReStreet",
+        "iconUrl": "restreet/restreet-cover-360x480.webp"
+      },
+      "distributions": [
+        {
+          "platform": "other",
+          "identifier": null
+        }
+      ],
+      "r2modman": null,
+      "thunderstore": {
+        "displayName": "ReStreet",
+        "listed": true,
+        "meta": {
+          "icon": "restreet/restreet-icon-192x192.webp",
+          "cover": "restreet/restreet-cover-360x480.webp",
+          "background": "restreet/restreet-bg-1920x1080.webp",
+          "hero": "restreet/restreet-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "wikiUrl": "https://github.com/sajermann/fs4-patch-studio",
+        "discordUrl": "https://discord.gg/CqjYMGKyy2",
+        "shortDescription": "FIFA Street (2012) recompiled for Windows, with online play. Bring your own game."
       }
     },
     "return-from-core": {
@@ -41341,6 +42716,157 @@
           }
         },
         "shortDescription": "Race against your friends and alter the track by placing obstacles after each lap. Change the rules mid-game with roguelike modifiers. Shove your opponents off the track, drift, boost and jump. Up to 4 players online and local split-screen."
+      }
+    },
+    "slots-and-daggers": {
+      "uuid": "83616f6b-673b-464b-ad35-ea8954fd9992",
+      "label": "slots-and-daggers",
+      "meta": {
+        "displayName": "Slots & Daggers",
+        "iconUrl": "slots-and-daggers/slots-and-daggers-cover-360x480.webp"
+      },
+      "distributions": [],
+      "r2modman": [
+        {
+          "gameInstanceType": "game",
+          "distributions": [
+            {
+              "platform": "steam",
+              "identifier": "3631290"
+            }
+          ],
+          "steamFolderName": "Slots and Daggers",
+          "dataFolderName": "Slots and Daggers_Data",
+          "exeNames": [
+            "Slots and Daggers.exe",
+            "Slots and Daggers.app"
+          ],
+          "packageLoader": "bepinex",
+          "meta": {
+            "displayName": "Slots & Daggers",
+            "iconUrl": "slots-and-daggers/slots-and-daggers-cover-360x480.webp"
+          },
+          "settingsIdentifier": "SlotsDaggers",
+          "internalFolderName": "SlotsDaggers",
+          "packageIndex": "https://thunderstore.io/c/slots-and-daggers/api/v1/package-listing-index/",
+          "gameSelectionDisplayMode": "visible",
+          "additionalSearchStrings": [],
+          "installRules": [
+            {
+              "route": "BepInEx/plugins",
+              "isDefaultLocation": true,
+              "defaultFileExtensions": [
+                ".dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/core",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/patchers",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/monomod",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [
+                ".mm.dll"
+              ],
+              "trackingMethod": "subdir",
+              "subRoutes": []
+            },
+            {
+              "route": "BepInEx/config",
+              "isDefaultLocation": false,
+              "defaultFileExtensions": [],
+              "trackingMethod": "none",
+              "subRoutes": []
+            }
+          ],
+          "relativeFileExclusions": null
+        }
+      ],
+      "thunderstore": {
+        "displayName": "Slots & Daggers",
+        "listed": true,
+        "meta": {
+          "icon": "slots-and-daggers/slots-and-daggers-icon-192x192.webp",
+          "cover": "slots-and-daggers/slots-and-daggers-cover-360x480.webp",
+          "background": "slots-and-daggers/slots-and-daggers-bg-1920x1080.webp",
+          "hero": "slots-and-daggers/slots-and-daggers-bg-1920x620.webp"
+        },
+        "categories": {
+          "mods": {
+            "label": "Mods"
+          },
+          "modpacks": {
+            "label": "Modpacks"
+          },
+          "tools": {
+            "label": "Tools"
+          },
+          "libraries": {
+            "label": "Libraries"
+          },
+          "misc": {
+            "label": "Misc"
+          },
+          "audio": {
+            "label": "Audio"
+          },
+          "visual-effects": {
+            "label": "Visual Effects"
+          },
+          "quality-of-life": {
+            "label": "Quality Of Life"
+          },
+          "slot-symbols": {
+            "label": "Slot Symbols"
+          },
+          "power-ups": {
+            "label": "Power-Ups"
+          },
+          "rebalance": {
+            "label": "Rebalance"
+          },
+          "economy": {
+            "label": "Economy"
+          },
+          "enemies": {
+            "label": "Enemies"
+          },
+          "ai-generated": {
+            "label": "AI Generated"
+          }
+        },
+        "sections": {
+          "mods": {
+            "name": "Mods",
+            "excludeCategories": [
+              "modpacks"
+            ]
+          },
+          "modpacks": {
+            "name": "Modpacks",
+            "requireCategories": [
+              "modpacks"
+            ]
+          }
+        },
+        "autolistPackageIds": [
+          "BepInEx-BepInExPack"
+        ],
+        "discordUrl": "https://discord.gg/Vjrvs5CadW",
+        "shortDescription": "A retro mini-roguelike inside a slot machine. Steady your blade - and spin!"
       }
     },
     "smash-64-recompiled": {
@@ -49748,25 +51274,25 @@
       },
       "categories": {
         "act-i": {
-          "label": "Act I"
+          "label": "Act I Compatible"
         },
         "act-ii": {
-          "label": "Act II"
+          "label": "Act II Compatible"
         },
         "act-iii": {
-          "label": "Act III"
+          "label": "Act III Compatible"
         },
         "kaycees-mod": {
-          "label": "Kaycee's Mod"
+          "label": "Kaycee's Mod Compatible"
         },
         "magmod-addons": {
-          "label": "Magnificus Mod"
+          "label": "Magnificus Mod Compatible"
         },
         "grimoramod-addons": {
-          "label": "Grimora Mod"
+          "label": "Grimora Mod Compatible"
         },
         "p03-kcm-addons": {
-          "label": "P03 In Kaycee's Mod"
+          "label": "P03 In Kaycee's Mod Compatible"
         },
         "cards": {
           "label": "Cards"
@@ -49817,7 +51343,7 @@
           "label": "Libraries"
         },
         "tools": {
-          "label": "Tools"
+          "label": "Developer Tools"
         },
         "tweaks": {
           "label": "Tweaks"
@@ -49834,76 +51360,94 @@
       },
       "sections": {
         "mods": {
-          "name": "All Mods",
+          "name": "Mods",
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "act-i": {
-          "name": "Act I",
+          "name": "Act I Mods",
           "requireCategories": [
             "act-i"
           ],
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "act-ii": {
-          "name": "Act II",
+          "name": "Act II Mods",
           "requireCategories": [
             "act-ii"
           ],
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "act-iii": {
-          "name": "Act III",
+          "name": "Act III Mods",
           "requireCategories": [
             "act-iii"
           ],
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "kaycees-mod": {
-          "name": "Kaycee's Mod",
+          "name": "Kaycee's Mod Addons",
           "requireCategories": [
             "kaycees-mod"
           ],
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "magmod-addons": {
-          "name": "Magnificus Mod",
+          "name": "Magnificus Mod Addons",
           "requireCategories": [
             "magmod-addons"
           ],
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "grimoramod-addons": {
-          "name": "Grimora Mod",
+          "name": "Grimora Mod Addons",
           "requireCategories": [
             "grimoramod-addons"
           ],
           "excludeCategories": [
             "modpacks",
-            "tools"
+            "tools",
+            "ai-generated"
           ]
         },
         "p03-kcm-addons": {
-          "name": "P03 In Kaycee's Mod",
+          "name": "P03 In Kaycee's Mod Addons",
           "requireCategories": [
             "p03-kcm-addons"
+          ],
+          "excludeCategories": [
+            "modpacks",
+            "tools",
+            "ai-generated"
+          ]
+        },
+        "ai-gen-mods": {
+          "name": "AI Generated Mods",
+          "requireCategories": [
+            "ai-generated"
           ],
           "excludeCategories": [
             "modpacks",
@@ -49917,13 +51461,18 @@
             "libraries"
           ],
           "excludeCategories": [
-            "modpacks"
+            "modpacks",
+            "ai-generated"
           ]
         },
         "modpacks": {
           "name": "Modpacks",
           "requireCategories": [
             "modpacks"
+          ],
+          "excludeCategories": [
+            "tools",
+            "ai-generated"
           ]
         }
       },
@@ -53063,6 +54612,9 @@
         },
         "ai-generated": {
           "label": "AI Generated"
+        },
+        "translation": {
+          "label": "Translation"
         }
       },
       "sections": {
@@ -53509,7 +55061,14 @@
       },
       "sections": {
         "mods": {
-          "name": "Mods",
+          "name": "Mods (Excluding AI)",
+          "excludeCategories": [
+            "modpacks",
+            "ai-generated"
+          ]
+        },
+        "mods-including-ai": {
+          "name": "Mods (Including AI)",
           "excludeCategories": [
             "modpacks"
           ]
@@ -54211,6 +55770,57 @@
         "BepInEx-BepInExPack_IL2CPP"
       ],
       "shortDescription": "Embody your inner power-tripping TSA agent and hunt down other players attempting to blend in and smuggle contraband past you. Control the crowd and your problematic K9 with authoritative voice commands, and use \"compliance devices\" to apprehend smugglers making mischief or hiding in plain sight."
+    },
+    "alterum": {
+      "displayName": "Alterum",
+      "listed": true,
+      "meta": {
+        "icon": "alterum/alterum-icon-192x192.webp",
+        "cover": "alterum/alterum-cover-360x480.webp",
+        "background": "alterum/alterum-bg-1920x1080.webp",
+        "hero": "alterum/alterum-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack_IL2CPP"
+      ],
+      "shortDescription": "A multiplayer social deduction horror where spells are spoken aloud. One of you is altered. Cast magic with your voice, hunt the traitor, survive the ritual. Every word can save - or kill."
     },
     "among-us-3d": {
       "displayName": "Among Us 3D",
@@ -54988,6 +56598,58 @@
         "BepInEx-BepInExPack_IL2CPP"
       ],
       "shortDescription": "Hang out and get lost with close friends in a big world. A cooperative online walker-talker from the creators of Untitled Goose Game."
+    },
+    "bigfoot": {
+      "displayName": "BIGFOOT",
+      "listed": true,
+      "meta": {
+        "icon": "bigfoot/bigfoot-icon-192x192.webp",
+        "cover": "bigfoot/bigfoot-cover-360x480.webp",
+        "background": "bigfoot/bigfoot-bg-1920x1080.webp",
+        "hero": "bigfoot/bigfoot-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "Thunderstore-unreal_shimloader"
+      ],
+      "shortDescription": "You are a Bigfoot hunter with an important mission: to put an end to rumours once and for all and prove to yourself that Bigfoot is not just a myth or an invention of the mind...",
+      "discordUrl": "https://discord.gg/jVxWkWmcC"
     },
     "block-story": {
       "displayName": "Block Story",
@@ -57398,6 +59060,58 @@
       },
       "autolistPackageIds": []
     },
+    "for-the-king-ii": {
+      "displayName": "For The King II",
+      "listed": true,
+      "meta": {
+        "icon": "for-the-king-ii/for-the-king-ii-icon-192x192.webp",
+        "cover": "for-the-king-ii/for-the-king-ii-cover-360x480.webp",
+        "background": "for-the-king-ii/for-the-king-ii-bg-1920x1080.webp",
+        "hero": "for-the-king-ii/for-the-king-ii-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "wikiUrl": "https://fortheking.wiki.gg/wiki/For_The_King_II_(game)",
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack"
+      ],
+      "shortDescription": "Battle against Fahrul's tyrannical Queen alone or as a party of four players in the sequel to For The King, the massively popular turn-based roguelite tabletop RPG. Will you unravel the once beloved Queen's terrible secret?"
+    },
     "forsaken-frontiers": {
       "displayName": "Forsaken Frontiers",
       "listed": true,
@@ -57735,6 +59449,57 @@
       ],
       "shortDescription": "A game I made for a certain kind of person. To hurt them."
     },
+    "goat-simulator-3": {
+      "displayName": "Goat Simulator 3",
+      "listed": true,
+      "meta": {
+        "icon": "goat-simulator-3/goat-simulator-3-icon-192x192.webp",
+        "cover": "goat-simulator-3/goat-simulator-3-cover-360x480.webp",
+        "background": "goat-simulator-3/goat-simulator-3-bg-1920x1080.webp",
+        "hero": "goat-simulator-3/goat-simulator-3-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "Thunderstore-unreal_shimloader"
+      ],
+      "shortDescription": "Pilgor's baaack! Gather your herd and venture forth into Goat Simulator 3; an all-new (at least on Steam), totally realistic, sandbox farmyard experience. Invite up to three friends in local or online co-op, create carnage as a team, or compete in mini-games and then not be friends anymore."
+    },
     "goblin-buster": {
       "displayName": "Goblin Buster: Incremental Tower Defense",
       "listed": true,
@@ -58024,6 +59789,57 @@
       ],
       "shortDescription": "The most inaccurate medieval cemetery sim is back! Restore The Town, manage the graveyard, automate production, lead your undead army into battle and turn the zombie problem into a thriving business! Graveyard Keeper 2 is the grotesque sequel that's deeper than six feet, and more unhinged than ever!"
     },
+    "graveyard-orbit": {
+      "displayName": "Graveyard Orbit",
+      "listed": true,
+      "meta": {
+        "icon": "graveyard-orbit/graveyard-orbit-icon-192x192.webp",
+        "cover": "graveyard-orbit/graveyard-orbit-cover-360x480.webp",
+        "background": "graveyard-orbit/graveyard-orbit-bg-1920x1080.webp",
+        "hero": "graveyard-orbit/graveyard-orbit-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack"
+      ],
+      "shortDescription": "A relaxing space mining incremental. Build your own ship. Clean up the galaxy’s wreckage, piece by piece. Cash in your haul for parts and upgrades. Enjoy the quiet satisfaction of leaving nothing behind."
+    },
     "grey-hack": {
       "displayName": "Grey Hack",
       "listed": true,
@@ -58211,6 +60027,57 @@
         "BepInEx-BepInExPack_IL2CPP"
       ],
       "shortDescription": "\"Gunman Contracts - Stand Alone\" is an intense, action-movie inspired single player shooter created for VR and Non-VR. As a professional hitman, take on ruthless forces in the criminal underworld - one contract at a time."
+    },
+    "hands-over": {
+      "displayName": "HANDS OVER",
+      "listed": true,
+      "meta": {
+        "icon": "hands-over/hands-over-icon-192x192.webp",
+        "cover": "hands-over/hands-over-cover-360x480.webp",
+        "background": "hands-over/hands-over-bg-1920x1080.webp",
+        "hero": "hands-over/hands-over-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack_IL2CPP"
+      ],
+      "shortDescription": "HANDS OVER is a 5-player co-op horror game where harmless challenges become cruel tests of luck and nerve. Bluff, sabotage your friends, play dirty, and stay at the table longer than anyone else."
     },
     "harvest-moon-64-recompiled": {
       "displayName": "Harvest Moon 64 Recompiled",
@@ -59087,6 +60954,58 @@
       ],
       "shortDescription": "Team up with your friends and build a thriving trade empire in this CO-OP strategy and economy simulation set on a lively island. Begin with a small market, share tasks, manage production chains, raise livestock, and dominate the economy together through changing seasons and dynamic festivals!"
     },
+    "jousting-around": {
+      "displayName": "Jousting Around",
+      "listed": true,
+      "meta": {
+        "icon": "jousting-around/jousting-around-icon-192x192.webp",
+        "cover": "jousting-around/jousting-around-cover-360x480.webp",
+        "background": "jousting-around/jousting-around-bg-1920x1080.webp",
+        "hero": "jousting-around/jousting-around-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "discordUrl": "https://discord.gg/XnfR3Nk9WM",
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack"
+      ],
+      "shortDescription": "Challenge your friends to chaotic horseback combat where every limb can be severed. Master independent arm controls to strike, block, and send opponents flying."
+    },
     "jump-scare-mansion": {
       "displayName": "Spooky's Jump Scare Mansion: HD Renovation",
       "listed": true,
@@ -59472,6 +61391,59 @@
         "BepInEx-BepInExPack"
       ],
       "shortDescription": "Incremental roguelite with infinite progression. Collect powerful artifacts, gather crystals, and scale your stats to absurd levels. Let auto-play handle the grind anytime—even while you're away. New in Ver. 1.1: Drones, a new loot-hunting system!"
+    },
+    "little-witch-in-the-woods": {
+      "displayName": "Little Witch in the Woods",
+      "listed": true,
+      "meta": {
+        "icon": "little-witch-in-the-woods/little-witch-in-the-woods-icon-192x192.webp",
+        "cover": "little-witch-in-the-woods/little-witch-in-the-woods-cover-360x480.webp",
+        "background": "little-witch-in-the-woods/little-witch-in-the-woods-bg-1920x1080.webp",
+        "hero": "little-witch-in-the-woods/little-witch-in-the-woods-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "wikiUrl": "https://littlewitchinthewoods.wiki.gg/",
+      "discordUrl": "https://discord.gg/uxYMxYUSwj",
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack"
+      ],
+      "shortDescription": "Little Witch in the Woods tells the story of Ellie, an apprentice witch. Explore the mystical forest, help the charming residents, and experience the daily life of the witch."
     },
     "lizards-must-die": {
       "displayName": "Lizards Must Die",
@@ -61592,6 +63564,57 @@
         "BepInEx-BepInExPack_IL2CPP"
       ]
     },
+    "permafrost": {
+      "displayName": "Permafrost",
+      "listed": true,
+      "meta": {
+        "icon": "permafrost/permafrost-icon-192x192.webp",
+        "cover": "permafrost/permafrost-cover-360x480.webp",
+        "background": "permafrost/permafrost-bg-1920x1080.webp",
+        "hero": "permafrost/permafrost-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "Thunderstore-unreal_shimloader"
+      ],
+      "shortDescription": "Permafrost is a story-driven survival sandbox set in a frozen, post-apocalyptic world. Discover a vast lore-rich open world, alone or in co-op with up to 4 players. Explore, scavenge, craft, and build a network of shelters to outlast the cold."
+    },
     "phasmophobia": {
       "displayName": "Phasmophobia",
       "listed": false,
@@ -61779,6 +63802,55 @@
         "LavaGang-MelonLoader"
       ],
       "shortDescription": "In this online horror co-op, you play as a scrappy goblin, scavenging dungeons, dodging traps, and fleeing monsters to feed the Goblin King-Queen. Team up with goblin pals, or go rogue, as you dive deep and cause chaos! Fail to feed them, and you might be the next meal!"
+    },
+    "pokemon-snap-recompiled": {
+      "displayName": "Pokémon Snap: Recompiled",
+      "listed": true,
+      "meta": {
+        "icon": "pokemon-snap-recompiled/pokemon-snap-recompiled-icon-192x192.webp",
+        "cover": "pokemon-snap-recompiled/pokemon-snap-recompiled-cover-360x480.webp",
+        "background": "pokemon-snap-recompiled/pokemon-snap-recompiled-bg-1920x1080.webp",
+        "hero": "pokemon-snap-recompiled/pokemon-snap-recompiled-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "wikiUrl": "https://hackmd.io/fMDiGEJ9TBSjomuZZOgzNg",
+      "shortDescription": "Native Windows, Linux, macOS and Android (beta) port of Pokémon Snap (N64) by static recompilation. Plays like the cartridge by default; every enhancement is opt-in. Bring your own dump; no game data is included."
     },
     "project-arrhythmia": {
       "displayName": "Afterbeat",
@@ -62437,6 +64509,56 @@
       ],
       "shortDescription": "Adventure with friends in a beautiful world of wonder and fantastic creatures. Build, craft, farm and fish, as you raise and breed amazing pet companions!"
     },
+    "rebellion-2": {
+      "displayName": "Rebellion 2",
+      "listed": true,
+      "meta": {
+        "icon": "rebellion-2/rebellion-2-icon-192x192.webp",
+        "cover": "rebellion-2/rebellion-2-cover-360x480.webp",
+        "background": "rebellion-2/rebellion-2-bg-1920x1080.webp",
+        "hero": "rebellion-2/rebellion-2-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "wikiUrl": "https://github.com/davidadas/rebellion2/blob/master/Docs/Modding/Index.md",
+      "discordUrl": "https://swrebellion.link/discord",
+      "shortDescription": "An open-source remake of the 1998 strategy game Star Wars: Rebellion, built with Unity and the improvements we have always wanted."
+    },
     "reskate": {
       "displayName": "ReSkate",
       "listed": true,
@@ -62595,6 +64717,56 @@
       "discordUrl": "https://discord.gg/vCDJK9xyvm",
       "wikiUrl": "https://modding.resonite.net",
       "autolistPackageIds": []
+    },
+    "restreet": {
+      "displayName": "ReStreet",
+      "listed": true,
+      "meta": {
+        "icon": "restreet/restreet-icon-192x192.webp",
+        "cover": "restreet/restreet-cover-360x480.webp",
+        "background": "restreet/restreet-bg-1920x1080.webp",
+        "hero": "restreet/restreet-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "wikiUrl": "https://github.com/sajermann/fs4-patch-studio",
+      "discordUrl": "https://discord.gg/CqjYMGKyy2",
+      "shortDescription": "FIFA Street (2012) recompiled for Windows, with online play. Bring your own game."
     },
     "return-from-core": {
       "displayName": "Return From Core",
@@ -63262,6 +65434,79 @@
         }
       },
       "shortDescription": "Race against your friends and alter the track by placing obstacles after each lap. Change the rules mid-game with roguelike modifiers. Shove your opponents off the track, drift, boost and jump. Up to 4 players online and local split-screen."
+    },
+    "slots-and-daggers": {
+      "displayName": "Slots & Daggers",
+      "listed": true,
+      "meta": {
+        "icon": "slots-and-daggers/slots-and-daggers-icon-192x192.webp",
+        "cover": "slots-and-daggers/slots-and-daggers-cover-360x480.webp",
+        "background": "slots-and-daggers/slots-and-daggers-bg-1920x1080.webp",
+        "hero": "slots-and-daggers/slots-and-daggers-bg-1920x620.webp"
+      },
+      "categories": {
+        "mods": {
+          "label": "Mods"
+        },
+        "modpacks": {
+          "label": "Modpacks"
+        },
+        "tools": {
+          "label": "Tools"
+        },
+        "libraries": {
+          "label": "Libraries"
+        },
+        "misc": {
+          "label": "Misc"
+        },
+        "audio": {
+          "label": "Audio"
+        },
+        "visual-effects": {
+          "label": "Visual Effects"
+        },
+        "quality-of-life": {
+          "label": "Quality Of Life"
+        },
+        "slot-symbols": {
+          "label": "Slot Symbols"
+        },
+        "power-ups": {
+          "label": "Power-Ups"
+        },
+        "rebalance": {
+          "label": "Rebalance"
+        },
+        "economy": {
+          "label": "Economy"
+        },
+        "enemies": {
+          "label": "Enemies"
+        },
+        "ai-generated": {
+          "label": "AI Generated"
+        }
+      },
+      "sections": {
+        "mods": {
+          "name": "Mods",
+          "excludeCategories": [
+            "modpacks"
+          ]
+        },
+        "modpacks": {
+          "name": "Modpacks",
+          "requireCategories": [
+            "modpacks"
+          ]
+        }
+      },
+      "autolistPackageIds": [
+        "BepInEx-BepInExPack"
+      ],
+      "discordUrl": "https://discord.gg/Vjrvs5CadW",
+      "shortDescription": "A retro mini-roguelike inside a slot machine. Steady your blade - and spin!"
     },
     "smash-64-recompiled": {
       "displayName": "Smash 64 Recompiled",
