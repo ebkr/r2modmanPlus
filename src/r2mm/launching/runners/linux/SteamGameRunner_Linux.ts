@@ -134,13 +134,16 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
                 childProcess.execSync(`xdg-open steam://run/${game.activePlatform.storeIdentifier}/`);
             } else {
                 LoggerProvider.instance.Log(LogSeverity.INFO, `Launching using Native behaviour`);
-                childProcess.execSync(
-                    commandString,
-                    {
-                        env: env,
-                        stdio: 'inherit'
-                    }
-                );
+                await new Promise<void>((resolve, reject) => {
+                    childProcess.exec(
+                        commandString,
+                        {
+                            env: env,
+                            stdio: 'inherit'
+                        },
+                        (err => err !== null ? reject(err) : resolve())
+                    );
+                });
             }
         } catch(err) {
             LoggerProvider.instance.Log(LogSeverity.ACTION_STOPPED, 'Error was thrown whilst starting the game');
