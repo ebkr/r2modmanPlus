@@ -1,3 +1,49 @@
+### 3.2.22
+
+#### Trending
+
+This includes a new way to discover mods.
+
+Thunderstore's new Trending / New and Trending sections are now available in the Online section to help you find more relevant content.
+
+Trending is now the default sort option in the Online section.
+
+#### Other changes
+
+- Significantly reduced the amount of data written to disk
+- Relaxed validation to make reduce updates that are required when Thunderstore's ecosystem-schema changes.
+
+#### Games added
+
+- Airframe Ultra
+- Alterum
+- Antivirus Survivors 2003 Professional
+- BIGFOOT
+- Casualties: Unknown
+- CRACK
+- Dread Hunger
+- Escape from Playtime
+- Flipping is Hard
+- For The King II
+- FriendOS
+- Goat Simulator 3
+- Graveyard Orbit
+- Grilluminati
+- HANDS OVER
+- Jousting Around
+- Little Witch in the Woods
+- Lucid Cats
+- Machine Party
+- Madness Melee
+- Over the Hill
+- Permafrost
+- Scam With Your Friends
+- Slots & Daggers
+- SNAPTIC
+- The Alto Collection
+- Tiny Terry's Turbo Trip
+- Wanderburg
+
 ### 3.2.21
 
 #### New languages
