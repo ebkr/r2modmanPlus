@@ -23,6 +23,8 @@ export const EnumTranslation: EnumMessageFormat = {
         ALPHABETICAL: 'По алфавиту',
         DOWNLOADS: 'Число загрузок',
         RATING: 'Рейтинг',
+        TRENDING: 'В тренде',
+        NEW_AND_TRENDING: 'новое и популярно',
     },
     launchType: {
         AUTO: 'Авто',
