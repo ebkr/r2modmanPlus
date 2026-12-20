@@ -18,6 +18,8 @@ export const EnumTranslation: EnumMessageFormat = {
         LAST: '置底',
     },
     sortingStyle: {
+        TRENDING: '热门趋势',
+        NEW_AND_TRENDING: '新晋热门',
         RELEVANCE: '相关度',
         LAST_UPDATED: '最后更新',
         ALPHABETICAL: '字母顺序',

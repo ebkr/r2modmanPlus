@@ -1,6 +1,12 @@
 import Dexie, { Table } from 'dexie';
 
-import { DexiePackage, DexieSummary, fetchPackagesByCommunityPackagePairs } from './PackageDexieStoreMockables';
+import {
+    DexiePackage,
+    DexieSortNewAndTrending,
+    DexieSortTrending,
+    DexieSummary,
+    fetchPackagesByCommunityPackagePairs
+} from './PackageDexieStoreMockables';
 import Game from '../../model/game/Game';
 import ThunderstoreCombo from '../../model/ThunderstoreCombo';
 import ThunderstoreMod from '../../model/ThunderstoreMod';
@@ -21,6 +27,8 @@ class PackageDexieStore extends Dexie {
     packages!: Table<DexiePackage, [string, string]>;
     indexHashes!: Table<IndexChunkHash, string>;
     summaries!: Table<DexieSummary, [string, string]>;
+    sort_trending!: Table<DexieSortTrending, [string, string]>;
+    sort_new_and_trending!: Table<DexieSortNewAndTrending, [string, string]>;
 
     constructor() {
         super('tsPackages');
@@ -34,6 +42,10 @@ class PackageDexieStore extends Dexie {
         this.version(3).stores({
             summaries: '[community+full_name]',
             packages: '[community+full_name]'
+        });
+        this.version(4).stores({
+            sort_trending: '[community+full_name]',
+            sort_new_and_trending: '[community+full_name]'
         });
     }
 }
@@ -152,6 +164,16 @@ export async function getLastPackageListUpdateTime(community: string) {
     return hash ? hash.date_updated : undefined;
 }
 
+export async function getSortTrending(community: string): Promise<Map<string, number>> {
+    const rows = await db.sort_trending.where({community}).toArray();
+    return new Map(rows.map((row) => [row.full_name, row.sort_order]));
+}
+
+export async function getSortNewAndTrending(community: string): Promise<Map<string, number>> {
+    const rows = await db.sort_new_and_trending.where({community}).toArray();
+    return new Map(rows.map((row) => [row.full_name, row.sort_order]));
+}
+
 export async function getVersionAsThunderstoreVersion(community: string, packageName: string, versionNumber: string) {
     const version = await getPackgeVersionFromDatabase(community, packageName, versionNumber);
     return ThunderstoreVersion.parseFromThunderstoreData(version);
@@ -192,25 +214,63 @@ export async function pruneRemovedMods(community: string, fetchedFullNames: Set<
 }
 
 export async function resetCommunity(community: string) {
-    await db.transaction('rw', db.packages, db.summaries, db.indexHashes, async () => {
+    await db.transaction('rw', db.packages, db.summaries, db.indexHashes, db.sort_trending, db.sort_new_and_trending, async () => {
         const packageIds = await db.packages.where({community}).primaryKeys();
         await db.packages.bulkDelete(packageIds);
         await db.summaries.where({community}).delete();
         await db.indexHashes.where({community}).delete();
+        await db.sort_trending.where({community}).delete();
+        await db.sort_new_and_trending.where({community}).delete();
     });
+}
+
+const withoutDownloads = (key: string, value: unknown) => key === 'downloads' ? undefined : value;
+
+export function hasPackageChanged(stored: DexiePackage | undefined, fetched: DexiePackage): boolean {
+    return JSON.stringify(stored, withoutDownloads) !== JSON.stringify(fetched, withoutDownloads);
 }
 
 export async function upsertPackageListChunk(community: string, packageChunk: any[]) {
     const newPackages: DexiePackage[] = packageChunk.map((pkg) => Object.assign(pkg, {community}));
     const newSummaries: DexieSummary[] = packageChunk.map((pkg) => toSummary(community, pkg));
+    const keys = newPackages.map((pkg): [string, string] => [community, pkg.full_name]);
+
     await db.transaction('rw', db.packages, db.summaries, async () => {
-        await db.packages.bulkPut(newPackages);
-        await db.summaries.bulkPut(newSummaries);
+        const storedPackages = await db.packages.bulkGet(keys);
+        const storedSummaries = await db.summaries.bulkGet(keys);
+        await db.packages.bulkPut(
+            newPackages.filter((pkg, i) => hasPackageChanged(storedPackages[i], pkg))
+        );
+        await db.summaries.bulkPut(
+            newSummaries.filter((s, i) => JSON.stringify(storedSummaries[i]) !== JSON.stringify(s))
+        );
     });
 }
 
 export async function setLatestPackageListIndex(community: string, hash: string) {
     await db.indexHashes.put({community, hash, date_updated: new Date()});
+}
+
+export async function setSortNewAndTrending(community: string, fullNames: string[]) {
+    const date_fetched = new Date();
+    const rows: DexieSortNewAndTrending[] = fullNames.map(
+        (full_name, sort_order) => ({community, full_name, sort_order, date_fetched})
+    );
+    await db.transaction('rw', db.sort_new_and_trending, async () => {
+        await db.sort_new_and_trending.where({community}).delete();
+        await db.sort_new_and_trending.bulkPut(rows);
+    });
+}
+
+export async function setSortTrending(community: string, fullNames: string[]) {
+    const date_fetched = new Date();
+    const rows: DexieSortTrending[] = fullNames.map(
+        (full_name, sort_order) => ({community, full_name, sort_order, date_fetched})
+    );
+    await db.transaction('rw', db.sort_trending, async () => {
+        await db.sort_trending.where({community}).delete();
+        await db.sort_trending.bulkPut(rows);
+    });
 }
 
 async function getPackageFromDatabase(community: string, packageName: string) {

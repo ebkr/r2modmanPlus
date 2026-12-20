@@ -265,6 +265,7 @@
                             "umm",
                             "rivet",
                             "mio",
+                            "gdpatch",
                             "none"
                           ]
                         },
@@ -419,6 +420,7 @@
                   "umm",
                   "rivet",
                   "mio",
+                  "gdpatch",
                   "none"
                 ]
               }

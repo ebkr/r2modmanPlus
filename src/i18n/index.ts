@@ -2,6 +2,7 @@ import langEn, { dateTimeFormat as enDateTimeFormat } from './en';
 import langFr, { dateTimeFormat as frDateTimeFormat } from './fr';
 import langKo, { dateTimeFormat as koDateTimeFormat } from './ko';
 import langRu, { dateTimeFormat as ruDateTimeFormat } from './ru';
+import langRo, { dateTimeFormat as roDateTimeFormat } from './ro';
 import langZhCn, { dateTimeFormat as zhCnDateTimeFormat } from './zh-CN';
 import { PlatformMessageFormat } from './base/platforms/PlatformMessageFormat';
 import { ModListStatusMessageFormat } from './base/modListStatus/ModListStatusMessageFormat';
@@ -24,6 +25,7 @@ export default {
     'fr': langFr,
     'ko': langKo,
     'ru': langRu,
+    'ro': langRo,
     'zh-CN': langZhCn,
 };
 
@@ -32,6 +34,7 @@ export const datetimeFormats = {
     [langFr.metadata.locale]: frDateTimeFormat,
     [langKo.metadata.locale]: koDateTimeFormat,
     [langRu.metadata.locale]: ruDateTimeFormat,
+    [langRo.metadata.locale]: roDateTimeFormat,
     [langZhCn.metadata.locale]: zhCnDateTimeFormat,
 };
 

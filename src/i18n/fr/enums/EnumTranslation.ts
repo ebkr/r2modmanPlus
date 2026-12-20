@@ -18,6 +18,8 @@ export const EnumTranslation: EnumMessageFormat = {
         LAST: 'En dernier',
     },
     sortingStyle: {
+        TRENDING: 'Tendances',
+        NEW_AND_TRENDING: 'Nouveautés tendance',
         RELEVANCE: 'Pertinence',
         LAST_UPDATED: 'Dernière mise à jour',
         ALPHABETICAL: 'Alphabétique',
