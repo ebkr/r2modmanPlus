@@ -19,7 +19,7 @@ const message: MessageFormat = {
     metadata: {
         name: '繁體中文（台灣）',
         locale: 'zh-TW',
-        wip: '進行中',
+        wip: '翻譯中',
     },
     translations: {
         pages: {
