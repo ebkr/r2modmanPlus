@@ -63,7 +63,8 @@
     "vue-router": "^4.5.1",
     "vuedraggable": "4.1.0",
     "vuex": "^4.1.0",
-    "yaml": "^1.7.2"
+    "yaml": "^1.7.2",
+    "yauzl": "^3.4.0"
   },
   "devDependencies": {
     "@babel/core": "^7.4.0",
@@ -82,6 +83,7 @@
     "@types/sinon": "^10.0.2",
     "@types/unzipper": "^0.10.1",
     "@types/yaml": "^1.2.0",
+    "@types/yauzl": "^3.4.0",
     "@vue/devtools": "^7.7.7",
     "@vue/test-utils": "^2.4.6",
     "autoprefixer": "^10.4.21",
