@@ -68,6 +68,9 @@ declare global {
             openExternal: (path: string) => void;
             selectFile: (path: string) => void;
             getEnvironmentVariables: () => Promise<string>;
+        },
+        download: {
+            downloadToTemporaryFile: (url: string, directory: string, onProgress: (downloadedBytes: number) => void) => Promise<string>;
         }
     }
 }

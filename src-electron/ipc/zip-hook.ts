@@ -1,48 +1,22 @@
 import { BrowserWindow, ipcMain } from 'electron';
 import AdmZip from 'adm-zip';
 import path from 'path';
+import { extractZip, listZipEntries, readZipEntry, ZipSource } from 'app/src-electron/ipc/zip-reader';
 
 let zipCreatorIdentifier = 0;
 const zipCreatorCache = new Map<number, AdmZip>();
 
 export function hookZipIpc(browserWindow: BrowserWindow) {
-    ipcMain.handle('zip:extractAllTo', (event, zip: string, outputFolder: string) => {
-        return new Promise((resolve, reject) => {
-            const adm = new AdmZip(zip);
-            outputFolder = outputFolder.replace(/\\/g, '/');
-            adm.extractAllToAsync(outputFolder, true, error => {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(error);
-                }
-            });
-        });
+    ipcMain.handle('zip:extractAllTo', (event, zip: ZipSource, outputFolder: string) => {
+        return extractZip(zip, outputFolder);
     });
 
-    ipcMain.handle('zip:readFile', (event, zip: string, fileName: string) => {
-        return new Promise((resolve, reject) => {
-            const adm = new AdmZip(zip);
-            return adm.readFileAsync(fileName, (data, err) => {
-                if (err) {
-                    reject(err);
-                } else {
-                    resolve(data?.toString('utf8'));
-                }
-            });
-        });
+    ipcMain.handle('zip:readFile', async (event, zip: ZipSource, fileName: string) => {
+        return (await readZipEntry(zip, fileName)).toString('utf8');
     });
 
-    ipcMain.handle('zip:getEntries', (event, zip: string) => {
-        return new Promise((resolve, reject) => {
-            const adm = new AdmZip(zip);
-            try {
-                const entries = adm.getEntries();
-                resolve(JSON.stringify(entries));
-            } catch (e) {
-                reject(e);
-            }
-        });
+    ipcMain.handle('zip:getEntries', async (event, zip: ZipSource) => {
+        return JSON.stringify(await listZipEntries(zip));
     });
 
     ipcMain.handle('zip:extractEntryTo', (event, zip: string, target: string, outputPath: string) => {

@@ -22,6 +22,8 @@ export default class LocaleManager {
         i18n.global.locale.value = (locale !== undefined && i18n.global.availableLocales.includes(locale))
             ? locale
             : FALLBACK_LOCALE;
+
+        document.documentElement.lang = i18n.global.locale.value;
     }
 
 }
