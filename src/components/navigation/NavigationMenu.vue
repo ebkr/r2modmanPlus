@@ -29,10 +29,17 @@
                                             {{ t('translations.pages.manager.navigation.gameActions.startModded') }}
                                         </a>
                                     </li>
-                                    <li v-else>
+                                    <li v-else-if="selectedMode === LaunchMode.MODDED">
                                         <a v-close-popper @click="selectedMode = LaunchMode.VANILLA">
                                             <i class="fas fa-play fa-fw" />
                                             {{ t('translations.pages.manager.navigation.gameActions.startVanilla') }}
+                                        </a>
+                                    </li>
+                                    <hr class="menu-divider"/>
+                                    <li>
+                                        <a v-close-popper class="sub-action" @click="openRunConfigurationModal">
+                                            <i class="fas fa-bars fa-fw" />
+                                            Run configurations...
                                         </a>
                                     </li>
                                 </ul>
@@ -112,6 +119,7 @@ import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import ActivityDropdown from '../v2/ActivityDropdown.vue';
 import { useModFiltersComposable } from '../composables/ModFiltersComposable';
+import { RunConfigurationModalOpen } from '../modals/run-configuration/RunConfigurationRefs';
 
 const store = getStore<State>();
 const router = useRouter();
@@ -144,6 +152,10 @@ async function launchGame(mode: LaunchMode) {
         store.commit("closeGameRunningModal");
         store.commit("error/handleError", R2Error.fromThrownValue(error));
     }
+}
+
+function openRunConfigurationModal() {
+    RunConfigurationModalOpen.value = true;
 }
 
 </script>
@@ -260,6 +272,7 @@ hr {
 .sub-action {
     font-size: 0.8rem;
     opacity: 0.8;
+    color: var(--v2-text-secondary);
 }
 
 .tagged-link__content {
@@ -269,6 +282,10 @@ hr {
 .profile-select {
     padding: 0.2rem 0.1rem;
     width: 100px;
+}
+
+.menu-divider {
+    margin: 0.25rem 0.2rem;
 }
 
 </style>
