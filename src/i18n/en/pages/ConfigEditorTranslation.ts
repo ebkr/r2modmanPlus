@@ -26,11 +26,15 @@ export const ConfigEditorTranslation: ConfigEditorMessageFormat = {
             cancel: 'Cancel',
             save: 'Save',
             showMore: 'Show more',
-            showLess: 'Show less'
+            showLess: 'Show less',
+            undo: 'Undo change'
         },
         sections: 'Sections',
         hiddenCount: '(1 hidden) | ({count} hidden)',
         selectOption: 'Select an option',
+        searchPlaceholder: 'Search entries',
+        unsavedChanges: 'Unsaved changes',
+        noResults: 'No entries match your filters',
         subtitle: 'Editing config file'
     }
 };
