@@ -21,12 +21,6 @@ import { DownloadMonitorMessageFormat } from './base/pages/DownloadMonitorMessag
 import { LinuxSetupMessageFormat } from './base/pages/LinuxSetupMessageFormat';
 import { Error404MessageFormat } from './base/pages/Error404MessageFormat';
 
-metadata: {
-    name: 'Українська',
-    locale: 'uk-UA',
-    wip: 'УП'
-},
-
 export default {
     'en': langEn,
     'fr': langFr,
