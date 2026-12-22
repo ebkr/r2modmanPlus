@@ -18,7 +18,8 @@ import { Error404Translation } from './pages/Error404Translation';
 const message: MessageFormat = {
     metadata: {
         name: 'Українська',
-        locale: 'uk-UA'
+        locale: 'uk-UA',
+        wip: 'УП'
     },
     translations: {
         pages: {
