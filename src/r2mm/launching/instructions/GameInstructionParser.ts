@@ -32,7 +32,7 @@ export default class GameInstructionParser {
                 if (replacement instanceof R2Error) {
                     return replacement;
                 }
-                resolvedString = resolvedString.replace(new RegExp(matchValue, "g"), replacement);
+                resolvedString = resolvedString.replaceAll(matchValue, () => replacement);
             }
         }
         return resolvedString;
