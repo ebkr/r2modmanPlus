@@ -24,11 +24,15 @@ export type ConfigEditorMessageFormat = {
         sections: string;
         hiddenCount: string;
         selectOption: string;
+        searchPlaceholder: string;
+        unsavedChanges: string;
+        noResults: string;
         actions: {
             save: string;
             cancel: string;
             showMore: string;
             showLess: string;
+            undo: string;
         }
     }
 }

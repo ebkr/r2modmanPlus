@@ -26,11 +26,15 @@ export const ConfigEditorTranslation: ConfigEditorMessageFormat = {
             cancel: '取消',
             save: '保存',
             showMore: '显示更多',
-            showLess: '收起'
+            showLess: '收起',
+            undo: '撤销更改'
         },
         sections: '分区',
         hiddenCount: '（隐藏 1 项） | （隐藏 {count} 项）',
         selectOption: '选择一个选项',
+        searchPlaceholder: '搜索条目',
+        unsavedChanges: '有未保存的更改',
+        noResults: '没有符合筛选条件的条目',
         subtitle: '正在编辑配置文件'
     }
 };

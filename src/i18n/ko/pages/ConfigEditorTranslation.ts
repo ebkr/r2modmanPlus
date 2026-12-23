@@ -26,11 +26,15 @@ export const ConfigEditorTranslation: ConfigEditorMessageFormat = {
             cancel: '취소',
             save: '저장',
             showMore: '자세하게',
-            showLess: '간략하게'
+            showLess: '간략하게',
+            undo: '변경 취소'
         },
         sections: '섹션',
         hiddenCount: '(1개 숨겨짐) | ({count}개 숨겨짐)',
         selectOption: '옵션 선택',
+        searchPlaceholder: '항목 검색',
+        unsavedChanges: '저장되지 않은 변경 사항',
+        noResults: '필터와 일치하는 항목이 없습니다',
         subtitle: '구성 파일 편집'
     }
 };
