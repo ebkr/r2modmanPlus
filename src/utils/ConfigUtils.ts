@@ -67,7 +67,7 @@ async function buildConfigurationSections(configData: string): Promise<Configura
     // End of the file, need to update the entries that were built up.
     section.entries = await buildConfigurationEntries(sectionLines);
 
-    return configurationSections.filter(value => value.sectionName !== "");
+    return configurationSections.filter(value => value.sectionName !== "" || value.entries.length > 0);
 }
 
 async function buildConfigurationEntries(configLines: string[]): Promise<ConfigurationEntry[]> {
