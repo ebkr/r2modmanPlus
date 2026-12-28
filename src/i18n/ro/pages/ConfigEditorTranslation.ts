@@ -26,11 +26,15 @@ export const ConfigEditorTranslation: ConfigEditorMessageFormat = {
             cancel: 'Anulează',
             save: 'Salvează',
             showMore: 'Arată mai mult',
-            showLess: 'Arată mai puțin'
+            showLess: 'Arată mai puțin',
+            undo: 'Anulează modificarea'
         },
         sections: 'Secțiuni',
         hiddenCount: '(1 ascuns) | ({count} ascunse)',
         selectOption: 'Selectează o opțiune',
+        searchPlaceholder: 'Caută intrări',
+        unsavedChanges: 'Modificări nesalvate',
+        noResults: 'Nicio intrare nu corespunde filtrelor',
         subtitle: 'Editare fișier de configurare'
     }
 };

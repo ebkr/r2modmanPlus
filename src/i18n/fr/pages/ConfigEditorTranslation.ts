@@ -26,11 +26,15 @@ export const ConfigEditorTranslation: ConfigEditorMessageFormat = {
             cancel: 'Annuler',
             save: 'Enregistrer',
             showMore: 'Afficher plus',
-            showLess: 'Afficher moins'
+            showLess: 'Afficher moins',
+            undo: 'Annuler la modification'
         },
         sections: 'Sections',
         hiddenCount: '(1 masquée) | ({count} masquées)',
         selectOption: 'Sélectionnez une option',
+        searchPlaceholder: 'Rechercher des entrées',
+        unsavedChanges: 'Modifications non enregistrées',
+        noResults: 'Aucune entrée ne correspond à vos filtres',
         subtitle: 'Modification du fichier de configuration'
     }
 };

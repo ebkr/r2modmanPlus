@@ -26,11 +26,15 @@ export const ConfigEditorTranslation: ConfigEditorMessageFormat = {
             cancel: 'Отмена',
             save: 'Сохранить',
             showMore: 'Показать больше',
-            showLess: 'Показать меньше'
+            showLess: 'Показать меньше',
+            undo: 'Отменить изменение'
         },
         sections: 'Разделы',
         hiddenCount: '(скрыт {count}) | (скрыто {count}) | (скрыто {count}) | (скрыто {count})',
         selectOption: 'Выберите вариант',
+        searchPlaceholder: 'Поиск параметров',
+        unsavedChanges: 'Есть несохранённые изменения',
+        noResults: 'Нет параметров, подходящих под фильтры',
         subtitle: 'Редактирование файла конфигурации'
     }
 };

@@ -2,6 +2,7 @@ import { RouteRecordRaw } from 'vue-router';
 import Profile from '../model/Profile';
 import ManagerInformation from '../_managerinf/ManagerInformation';
 import { Breadcrumb } from '../components/breadcrumbs/Breadcrumb';
+import ConfigEditorProvider from '../providers/components/loaders/ConfigEditorProvider';
 
 const appTitle = () => `${ManagerInformation.APP_NAME} (${ManagerInformation.VERSION.toString()})`;
 const profileTitle = () => `${appTitle()} - ${Profile.getActiveProfile().getProfileName()}`;
@@ -98,7 +99,7 @@ const routes: RouteRecordRaw[] = [
             {
                 name: 'config-editor',
                 path: 'config-editor/',
-                component: () => import('pages/ConfigEditor.vue'),
+                component: () => ConfigEditorProvider.provider(),
                 meta: {title: () => profileTitle()}
             },
             {
