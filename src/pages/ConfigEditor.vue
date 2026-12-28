@@ -26,7 +26,6 @@ function bindEdit(editValue: ConfigFile | null) {
     display: flex;
     flex-direction: column;
     grid-template-rows: 1fr;
-    min-height: 0;
     max-height: 100vh;
     width: 100%;
     flex: 1;
