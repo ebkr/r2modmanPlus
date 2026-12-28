@@ -21,6 +21,7 @@ ipcMain.on('get-browser-window', () => {
 
 ipcMain.on('update-app', () => {
     if (process.env.FLATPAK_ID) return;
+    if (process.env.APPIMAGE === undefined && process.execPath.startsWith(os.tmpdir())) return;
     electronUpdater.autoUpdater.checkForUpdatesAndNotify();
 });
 
