@@ -1,6 +1,7 @@
 import langEn, { dateTimeFormat as enDateTimeFormat } from './en';
 import langFr, { dateTimeFormat as frDateTimeFormat } from './fr';
 import langKo, { dateTimeFormat as koDateTimeFormat } from './ko';
+import langUk, { dateTimeFormat as ukDateTimeFormat } from './uk';
 import langRu, { dateTimeFormat as ruDateTimeFormat } from './ru';
 import langRo, { dateTimeFormat as roDateTimeFormat } from './ro';
 import langZhCn, { dateTimeFormat as zhCnDateTimeFormat } from './zh-CN';
@@ -24,6 +25,7 @@ export default {
     'en': langEn,
     'fr': langFr,
     'ko': langKo,
+    'uk': langUk,
     'ru': langRu,
     'ro': langRo,
     'zh-CN': langZhCn,
@@ -33,6 +35,7 @@ export const datetimeFormats = {
     [langEn.metadata.locale]: enDateTimeFormat,
     [langFr.metadata.locale]: frDateTimeFormat,
     [langKo.metadata.locale]: koDateTimeFormat,
+    [langUk.metadata.locale]: ukDateTimeFormat,
     [langRu.metadata.locale]: ruDateTimeFormat,
     [langRo.metadata.locale]: roDateTimeFormat,
     [langZhCn.metadata.locale]: zhCnDateTimeFormat,
