@@ -115,4 +115,13 @@ describe('ProfileModule.getters.unsatisfiedDependencies', () => {
             missingDependencies: ['TeamB-Gone-1.0.0'],
         });
     });
+
+    test('Disabled dependencies of a disabled mod are not reported', () => {
+        const mods = [
+            createMod('TeamA-Disabled', {enabled: false, dependencies: ['TeamB-Library-1.0.0']}),
+            createMod('TeamB-Library', {enabled: false}),
+        ];
+
+        expect(getUnsatisfiedDependencies(mods).size).toBe(0);
+    });
 });
