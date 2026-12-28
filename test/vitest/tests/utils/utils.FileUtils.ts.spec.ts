@@ -68,3 +68,12 @@ describe("FileUtils.hideWindowsUsername", () => {
         ).toStrictEqual('C:\\Users\\***\\');
     });
 });
+
+describe("FileUtils.humanReadableSize", () => {
+    test("Formats sizes just under a gigabyte as GB", () => {
+        expect(FileUtils.humanReadableSize(999_499_999)).toStrictEqual('999MB');
+        expect(FileUtils.humanReadableSize(999_500_000)).toStrictEqual('1.0 GB');
+        expect(FileUtils.humanReadableSize(999_999_999)).toStrictEqual('1.0 GB');
+        expect(FileUtils.humanReadableSize(1_000_000_000)).toStrictEqual('1.0 GB');
+    });
+});

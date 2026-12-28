@@ -30,7 +30,7 @@ export default class FileUtils {
 
     public static humanReadableSize(bytes: number) {
         // NumberFormat renders GBs as BBs ("billion bytes") when using "byte" unit type.
-        if (bytes > 999999999 && bytes < 1000000000000) {
+        if (bytes >= 999500000 && bytes < 1000000000000) {
             return `${(bytes / 1000000000).toLocaleString(undefined, {
                 minimumFractionDigits: 1,
                 maximumFractionDigits: 1,
