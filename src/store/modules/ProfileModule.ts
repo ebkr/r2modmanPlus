@@ -111,7 +111,7 @@ export default {
 
                     if (installed === undefined) {
                         missingDependencies.push(dependency);
-                    } else if (!installed.isEnabled()) {
+                    } else if (mod.isEnabled() && !installed.isEnabled()) {
                         disabledDependencies.push(installed);
                     }
                 }
