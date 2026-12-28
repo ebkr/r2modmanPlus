@@ -1,11 +1,12 @@
-import { StorePlatform } from '../platform/StorePlatform';
+import { Platform } from '../schema/ThunderstoreSchema';
 
 export type RunConfiguration = {
+  id: string;
   gameIdentifier: string;
   name: string;
-  platform: StorePlatform;
+  platform: Platform;
   launchesModded: boolean;
   additionalLaunchArgs: string;
   directExecutableLaunch: boolean;
-  overrideExecutablePath: string;
+  overrideExecutablePath: string | null;
 };
