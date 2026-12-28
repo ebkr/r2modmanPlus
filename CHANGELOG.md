@@ -1,3 +1,25 @@
+### 3.2.23
+
+#### Redesigned Config Editor
+
+The main highlight of this release is the redesigned config editor (again).
+
+It utilizes space more efficiently and includes:
+
+- Undo functionality on a per-entry basis
+- Toggles!
+- Searching for specific entries
+- Fixed sections sidebar for quicker navigation
+
+#### Other notable changes
+
+- 2GB+ zip support
+    - Yes, you can now install Wesley's Moons properly.
+- More languages
+    - Romanian (thanks to @Marioalexsan)
+    - Russian (thanks to @amnesiaof)
+- Portable releases should no longer auto-update again.
+
 ### 3.2.22
 
 #### Trending
