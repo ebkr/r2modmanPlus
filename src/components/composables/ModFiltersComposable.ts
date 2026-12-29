@@ -99,10 +99,11 @@ function bumpExactMatches(mods: ThunderstoreMod[], query: string): ThunderstoreM
 /**
  * Creates a sorted array of trending mods based on their sort selection
  *
- * Three distinct arrays are used and aggregated accordingly.
+ * Four distinct arrays are used and aggregated accordingly.
  * - We need to keep pinned mods at the top, sort is just ordinary "Relevance" based.
  * - Trending are inserted based on their position in the sortOrder map.
- * - Others are appended at the end, their order is unchanged from the default order (Relevance again).
+ * - Others are appended next, their order is unchanged from the default order (Relevance again).
+ * - Deprecated mods are placed last, trending or not, as they are on the Thunderstore website.
  *
  * @param mods A list of thunderstore mods
  * @param sortOrder Map of sorted mods based on trending response in state
@@ -112,11 +113,14 @@ function orderByTrending(mods: ThunderstoreMod[], sortOrder: Map<string, number>
     const pinned: ThunderstoreMod[] = [];
     const trending: ThunderstoreMod[] = [];
     const others: ThunderstoreMod[] = [];
+    const deprecated: ThunderstoreMod[] = [];
 
     for (const mod of mods) {
         const position = sortOrder.get(mod.getFullName());
         if (mod.isPinned()) {
             pinned.push(mod);
+        } else if (mod.isDeprecated()) {
+            deprecated.push(mod);
         } else if (position === undefined) {
             others.push(mod);
         } else {
@@ -124,7 +128,7 @@ function orderByTrending(mods: ThunderstoreMod[], sortOrder: Map<string, number>
         }
     }
 
-    return [...pinned, ...trending.filter((mod) => mod !== undefined), ...others];
+    return [...pinned, ...trending.filter((mod) => mod !== undefined), ...others, ...deprecated];
 }
 
 function runSort() {
