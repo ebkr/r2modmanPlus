@@ -14,22 +14,62 @@ import PathResolver from "../r2mm/manager/PathResolver";
 import appWindow from '../providers/node/app/app_window';
 import InteractionProvider from "../providers/ror2/system/InteractionProvider";
 import { TypedEventEmitter } from "./TypedEventEmitter";
+import { RunConfiguration } from '@r2/model/run-configuration/RunConfiguration';
+import PlatformInterceptorProvider from '@r2/providers/generic/game/platform_interceptor/PlatformInterceptorProvider';
 
 export enum LaunchMode { VANILLA, MODDED };
 
 export const OnGameLaunch = new TypedEventEmitter<{ game: Game, profile: Profile, mode: LaunchMode }>();
 
-export const launch = async (game: Game, profile: Profile, mode: LaunchMode): Promise<void> => {
+export const launch = async (game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void> => {
+    const mode = runConfig.launchesModded ? LaunchMode.MODDED : LaunchMode.VANILLA;
     // This event is used for analytics by TMM
-    await OnGameLaunch.emit({game, profile, mode});
+    await OnGameLaunch.emit({ game, profile, mode });
+
+    const platform = runConfig.directExecutableLaunch ? Platform.OTHER : runConfig.platform;
+
+    let runner = PlatformInterceptorProvider.instance.getRunnerForPlatform(platform, game.packageLoader);
+
+    if (!runner) {
+        throw new R2Error(
+            `Failed to find runner for ${game.displayName}`,
+            `No game runner found for platform ${runConfig.platform} and loader ${game.packageLoader}`,
+            'Update your run configuration and select a combination that is supported for the current operating system.'
+        );
+    }
 
     const error = (mode === LaunchMode.MODDED)
-        ? await GameRunnerProvider.instance.startModded(game, profile)
-        : await GameRunnerProvider.instance.startVanilla(game, profile);
+        ? await runner.startModded(game, profile)
+        : await runner.startVanilla(game, profile);
 
     if (error instanceof R2Error) {
         throw error;
     }
+};
+
+export const getDefaultRunConfiguration = async (game: Game, mode: LaunchMode): Promise<RunConfiguration> => {
+    if (mode === LaunchMode.MODDED) {
+        return {
+            id: crypto.randomUUID(),
+            gameIdentifier: game.settingsIdentifier,
+            name: 'Modded',
+            platform: game.activePlatform.storePlatform,
+            launchesModded: true,
+            additionalLaunchArgs: '',
+            directExecutableLaunch: false,
+            overrideExecutablePath: null
+        };
+    }
+    return {
+        id: crypto.randomUUID(),
+        gameIdentifier: game.settingsIdentifier,
+        name: 'Vanilla',
+        platform: game.activePlatform.storePlatform,
+        launchesModded: false,
+        additionalLaunchArgs: '',
+        directExecutableLaunch: false,
+        overrideExecutablePath: null
+    };
 };
 
 export const linkProfileFiles = async (game: Game, profile: ImmutableProfile): Promise<void> => {

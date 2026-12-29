@@ -119,6 +119,7 @@ import Game from '../../model/game/Game';
 import Profile from '../../model/Profile';
 import {
     LaunchMode,
+    getDefaultRunConfiguration,
     launch,
     linkProfileFiles,
     setGameDirIfUnset,
@@ -175,7 +176,14 @@ async function launchGame(mode: LaunchMode) {
         }
 
         store.commit("openGameRunningModal");
-        await launch(activeGame.value, profile.value, mode);
+
+        if (selectedRunConfiguration.value) {
+            await launch(activeGame.value, profile.value, selectedRunConfiguration.value);
+        } else {
+            const defaultConfig = await getDefaultRunConfiguration(activeGame.value, mode);
+            await launch(activeGame.value, profile.value, defaultConfig);
+        }
+
     } catch (error) {
         store.commit("closeGameRunningModal");
         store.commit("error/handleError", R2Error.fromThrownValue(error));
