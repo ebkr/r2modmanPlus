@@ -350,6 +350,41 @@ export const ModalTranslation: ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: '新配置',
+        list: {
+            title: '启动配置',
+            noRunConfigurations: '此游戏没有启动配置',
+            details: {
+                platform: '平台：',
+                startModded: '启动模组：',
+                arguments: '参数：',
+                directLaunch: '直接启动：',
+                executablePath: '可执行文件路径：',
+                yes: '是',
+                no: '否',
+                none: '无',
+            },
+            actions: {
+                edit: '编辑',
+                add: '添加启动配置',
+            },
+        },
+        edit: {
+            title: '编辑启动配置',
+            form: {
+                name: '名称',
+                platform: '平台',
+                basedOn: '基于',
+                additionalLaunchArgs: '附加启动参数',
+                directExecutableLaunch: '直接启动可执行文件',
+                executablePathOverride: '自定义可执行文件路径',
+            },
+            actions: {
+                clear: '清除',
+            },
+        },
+    },
     platform: {
         header: '哪个商店管理着您的游戏？',
         selectAction: '选择平台',

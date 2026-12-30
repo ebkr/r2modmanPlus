@@ -3,6 +3,7 @@ export type ManagerMessageFormat = {
         gameActions: {
             startModded: string;
             startVanilla: string;
+            runConfigurations: string;
         },
         modsActions: {
             label: string;

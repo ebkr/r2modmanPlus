@@ -352,6 +352,41 @@ export const ModalTranslation: ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: 'Configurație nouă',
+        list: {
+            title: 'Configurații de lansare',
+            noRunConfigurations: 'Nu ai nicio configurație de lansare pentru acest joc',
+            details: {
+                platform: 'Platformă:',
+                startModded: 'Lansează cu mod-uri:',
+                arguments: 'Parametri:',
+                directLaunch: 'Lansare directă:',
+                executablePath: 'Calea executabilului:',
+                yes: 'Da',
+                no: 'Nu',
+                none: 'Niciunul',
+            },
+            actions: {
+                edit: 'Editează',
+                add: 'Adaugă configurație de lansare',
+            },
+        },
+        edit: {
+            title: 'Editează configurația de lansare',
+            form: {
+                name: 'Nume',
+                platform: 'Platformă',
+                basedOn: 'Bazată pe',
+                additionalLaunchArgs: 'Parametri de lansare suplimentari',
+                directExecutableLaunch: 'Lansează executabilul direct',
+                executablePathOverride: 'Cale personalizată pentru executabil',
+            },
+            actions: {
+                clear: 'Curăță',
+            },
+        },
+    },
     platform: {
         header: "Care magazin gestionează jocul tău?",
         selectAction: "Selectează platforma",

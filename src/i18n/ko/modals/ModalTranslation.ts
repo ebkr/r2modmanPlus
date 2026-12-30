@@ -351,6 +351,41 @@ export const ModalTranslation: ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: '새 구성',
+        list: {
+            title: '실행 구성',
+            noRunConfigurations: '이 게임에 대한 실행 구성이 없습니다',
+            details: {
+                platform: '플랫폼:',
+                startModded: '모드로 시작:',
+                arguments: '인수:',
+                directLaunch: '직접 실행:',
+                executablePath: '실행 파일 경로:',
+                yes: '예',
+                no: '아니요',
+                none: '없음',
+            },
+            actions: {
+                edit: '편집',
+                add: '실행 구성 추가',
+            },
+        },
+        edit: {
+            title: '실행 구성 편집',
+            form: {
+                name: '이름',
+                platform: '플랫폼',
+                basedOn: '기반',
+                additionalLaunchArgs: '추가 실행 인수',
+                directExecutableLaunch: '실행 파일을 직접 실행',
+                executablePathOverride: '실행 파일 경로 재정의',
+            },
+            actions: {
+                clear: '지우기',
+            },
+        },
+    },
     platform: {
         header: "게임을 관리하는 스토어가 무엇인가요?",
         selectAction: "플랫폼을 선택하세요",

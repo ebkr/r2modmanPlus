@@ -14,6 +14,7 @@ import AppWindow from '../../../providers/node/app/app_window';
 import os from '../../../providers/node/os/os';
 import R2Error from '../../../model/errors/R2Error';
 import { useSettingSearch } from '../../composables/SettingSearchComposable';
+import { useGameExecutableDialog } from '../../composables/GameExecutableDialogComposable';
 import { useI18n } from 'vue-i18n';
 import ManagerInformation from '../../../_managerinf/ManagerInformation';
 
@@ -34,6 +35,7 @@ function syncGameDirectory() {
 }
 
 const { t } = useI18n();
+const { selectGameExecutable } = useGameExecutableDialog();
 
 const { isVisible } = useSettingSearch(() => props.searchTerm, 'translations.pages.settings.entries.gameDirectory.searchTerms', () => [
     gameDirectory.value,
@@ -57,40 +59,19 @@ function changeGameInstallDirectory() {
     }
 }
 
-function changeGameInstallDirectoryGeneral() {
+async function changeGameInstallDirectoryGeneral() {
     const ror2Directory: string = settings.value!.getContext().gameSpecific.gameDirectory || computeDefaultInstallDirectory();
-    InteractionProvider.instance.selectFile({
-        title: t('translations.pages.manager.actions.locateGameExecutable', { gameName: activeGame.value.displayName }),
-        // Lazy reduce. Assume Linux name and Windows name are identical besides extension.
-        // Should fix if needed, although unlikely.
-        filters: (activeGame.value.exeName.map(value => {
-            const nameSplit = value.split(".");
-            return [{
-                name: nameSplit[0],
-                extensions: [nameSplit[1]]
-            }] as any
-        }).reduce((previousValue, currentValue) => {
-            previousValue[0].extensions = [...previousValue[0].extensions, ...currentValue[0].extensions];
-            return previousValue;
-        })),
-        defaultPath: ror2Directory,
-        buttonLabel: t('translations.pages.manager.actions.selectExecutable')
-    }).then(async files => {
-        if (files.length === 1) {
-            try {
-                const containsGameExecutable = activeGame.value.exeName.find(exeName => path.basename(files[0]!).toLowerCase() === exeName.toLowerCase()) !== undefined
-                if (containsGameExecutable) {
-                    await settings.value!.setGameDirectory(path.dirname(await FsProvider.instance.realpath(files[0]!)));
-                    syncGameDirectory();
-                } else {
-                    store.commit('openIncorrectGameDirectoryModal');
-                }
-            } catch (e) {
-                const err = R2Error.fromThrownValue(e, 'Failed to change the game folder');
-                store.commit('error/handleError', err);
-            }
-        }
-    });
+    const executablePath = await selectGameExecutable(activeGame.value, ror2Directory);
+    if (executablePath === null) {
+        return;
+    }
+    try {
+        await settings.value!.setGameDirectory(path.dirname(await FsProvider.instance.realpath(executablePath)));
+        syncGameDirectory();
+    } catch (e) {
+        const err = R2Error.fromThrownValue(e, 'Failed to change the game folder');
+        store.commit('error/handleError', err);
+    }
 }
 
 function changeGameInstallDirectoryGamePass() {

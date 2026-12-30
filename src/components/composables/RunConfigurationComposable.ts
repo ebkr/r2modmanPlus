@@ -1,4 +1,5 @@
 import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import Game from '../../model/game/Game';
 import { RunConfiguration } from '../../model/run-configuration/RunConfiguration';
 import { getStore } from '../../providers/generic/store/StoreProvider';
@@ -15,6 +16,7 @@ function persist(configurations: RunConfiguration[]) {
 
 export function useRunConfigurations() {
     const store = getStore<State>();
+    const { t } = useI18n();
 
     const activeGame = computed<Game>(() => store.state.activeGame);
 
@@ -26,7 +28,7 @@ export function useRunConfigurations() {
         return {
             id: crypto.randomUUID(),
             gameIdentifier: activeGame.value.settingsIdentifier,
-            name: "New configuration",
+            name: t('translations.modals.runConfiguration.defaultName'),
             platform: activeGame.value.activePlatform.storePlatform,
             launchesModded: true,
             additionalLaunchArgs: "",

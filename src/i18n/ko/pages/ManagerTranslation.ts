@@ -4,7 +4,8 @@ export const ManagerTranslation: ManagerMessageFormat = {
     navigation: {
         gameActions: {
             startModded: '모드로 시작',
-            startVanilla: '바닐라로 시작'
+            startVanilla: '바닐라로 시작',
+            runConfigurations: '실행 구성...'
         },
         modsActions: {
             label: '모드',

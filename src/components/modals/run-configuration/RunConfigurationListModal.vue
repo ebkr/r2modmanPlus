@@ -2,7 +2,11 @@
 import ModalCard from '../../ModalCard.vue';
 import ExpandableCard from '../../../components/ExpandableCard.vue';
 import { RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
-import { StorePlatform } from '../../../model/platform/StorePlatform';
+import { Platform } from '../../../model/schema/ThunderstoreSchema';
+import EnumResolver from '../../../model/enums/_EnumResolver';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 defineProps<{
     isOpen: boolean;
@@ -15,6 +19,10 @@ const emits = defineEmits<{
     (e: 'delete', id: string): void;
     (e: 'close'): void;
 }>();
+
+function getPlatformKey(platform: Platform) {
+    return EnumResolver.from(Platform, platform);
+}
 </script>
 
 <template>
@@ -26,11 +34,11 @@ const emits = defineEmits<{
         @close-modal="emits('close')"
     >
         <template v-slot:header>
-            <h2 class="modal-title">Run configurations</h2>
+            <h2 class="modal-title">{{ t('translations.modals.runConfiguration.list.title') }}</h2>
         </template>
         <template v-slot:body>
             <div v-if="runConfigurations.length === 0">
-                <p>You have no run configurations for this game</p>
+                <p>{{ t('translations.modals.runConfiguration.list.noRunConfigurations') }}</p>
             </div>
             <div v-else>
                 <div
@@ -49,11 +57,11 @@ const emits = defineEmits<{
                         <template v-slot:description>
                             <div>
                                 <ul>
-                                    <li><strong>Platform:</strong> {{ StorePlatform[config.platform] }}</li>
-                                    <li><strong>Start modded:</strong> {{ config.launchesModded ? 'Yes' : 'No' }}</li>
-                                    <li><strong>Arguments:</strong> {{ config.additionalLaunchArgs.trim().length > 0 ? config.additionalLaunchArgs : 'None' }}</li>
-                                    <li><strong>Direct launch:</strong> {{ config.directExecutableLaunch ? 'Yes' : 'No' }}</li>
-                                    <li v-if="config.directExecutableLaunch && config.overrideExecutablePath"><strong>Executable path:</strong> {{ config.overrideExecutablePath }}</li>
+                                    <li><strong>{{ t('translations.modals.runConfiguration.list.details.platform') }}</strong> {{ t(`translations.platforms.${getPlatformKey(config.platform)}`) }}</li>
+                                    <li><strong>{{ t('translations.modals.runConfiguration.list.details.startModded') }}</strong> {{ config.launchesModded ? t('translations.modals.runConfiguration.list.details.yes') : t('translations.modals.runConfiguration.list.details.no') }}</li>
+                                    <li><strong>{{ t('translations.modals.runConfiguration.list.details.arguments') }}</strong> {{ config.additionalLaunchArgs.trim().length > 0 ? config.additionalLaunchArgs : t('translations.modals.runConfiguration.list.details.none') }}</li>
+                                    <li><strong>{{ t('translations.modals.runConfiguration.list.details.directLaunch') }}</strong> {{ config.directExecutableLaunch ? t('translations.modals.runConfiguration.list.details.yes') : t('translations.modals.runConfiguration.list.details.no') }}</li>
+                                    <li v-if="config.directExecutableLaunch && config.overrideExecutablePath"><strong>{{ t('translations.modals.runConfiguration.list.details.executablePath') }}</strong> {{ config.overrideExecutablePath }}</li>
                                 </ul>
                             </div>
                         </template>
@@ -61,11 +69,11 @@ const emits = defineEmits<{
                         <template v-slot:default>
                             <button class="inline-button button is-small" @click="emits('edit', config)">
                                 <i class="fas fa-pen margin-right--half-width" />
-                                Edit
+                                {{ t('translations.modals.runConfiguration.list.actions.edit') }}
                             </button>
                             <button class="inline-button button is-small is-danger" @click="emits('delete', config.id)">
                                 <i class="fas fa-trash margin-right--half-width" />
-                                Delete
+                                {{ t('translations.pages.configEditor.actions.delete') }}
                             </button>
                         </template>
                     </ExpandableCard>
@@ -74,7 +82,7 @@ const emits = defineEmits<{
             <div class="margin-top">
                 <button id="run-configuration-list-modal-add-button" class="button" @click="emits('create')">
                     <i class="fas fa-plus margin-right--half-width" />
-                    Add run configuration
+                    {{ t('translations.modals.runConfiguration.list.actions.add') }}
                 </button>
             </div>
         </template>
@@ -84,7 +92,7 @@ const emits = defineEmits<{
                 class="button is-info"
                 @click="emits('close')"
             >
-                Close
+                {{ t('translations.modals.actions.close') }}
             </button>
         </template>
     </ModalCard>

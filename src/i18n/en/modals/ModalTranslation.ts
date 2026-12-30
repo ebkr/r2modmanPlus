@@ -351,6 +351,41 @@ export const ModalTranslation: ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: 'New configuration',
+        list: {
+            title: 'Run configurations',
+            noRunConfigurations: 'You have no run configurations for this game',
+            details: {
+                platform: 'Platform:',
+                startModded: 'Start modded:',
+                arguments: 'Arguments:',
+                directLaunch: 'Direct launch:',
+                executablePath: 'Executable path:',
+                yes: 'Yes',
+                no: 'No',
+                none: 'None',
+            },
+            actions: {
+                edit: 'Edit',
+                add: 'Add run configuration',
+            },
+        },
+        edit: {
+            title: 'Edit run configuration',
+            form: {
+                name: 'Name',
+                platform: 'Platform',
+                basedOn: 'Based on',
+                additionalLaunchArgs: 'Additional launch arguments',
+                directExecutableLaunch: 'Launch the executable directly',
+                executablePathOverride: 'Executable path override',
+            },
+            actions: {
+                clear: 'Clear',
+            },
+        },
+    },
     platform: {
         header: "Which store manages your game?",
         selectAction: "Select platform",

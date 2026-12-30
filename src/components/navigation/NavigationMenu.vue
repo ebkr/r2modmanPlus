@@ -51,7 +51,7 @@
                                     <li>
                                         <a v-close-popper class="sub-action" @click="openRunConfigurationModal">
                                             <i class="fas fa-bars fa-fw" />
-                                            Run configurations...
+                                            {{ t('translations.pages.manager.navigation.gameActions.runConfigurations') }}
                                         </a>
                                     </li>
                                 </ul>

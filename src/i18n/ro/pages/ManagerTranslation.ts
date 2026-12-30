@@ -4,7 +4,8 @@ export const ManagerTranslation: ManagerMessageFormat = {
     navigation: {
         gameActions: {
             startModded: 'Lansează cu mod-uri',
-            startVanilla: 'Lansează vanilla'
+            startVanilla: 'Lansează vanilla',
+            runConfigurations: 'Configurații de lansare...'
         },
         modsActions: {
             label: 'Mod-uri',

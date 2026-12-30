@@ -3,13 +3,15 @@ import { computed, ref } from 'vue';
 import ModalCard from '../../ModalCard.vue';
 import Game from '../../../model/game/Game';
 import { RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
-import { StorePlatform } from '../../../model/platform/StorePlatform';
+import EnumResolver from '../../../model/enums/_EnumResolver';
 import { Platform } from '../../../model/schema/ThunderstoreSchema';
 import { getStore } from '../../../providers/generic/store/StoreProvider';
-import InteractionProvider from '../../../providers/ror2/system/InteractionProvider';
-import path from '../../../providers/node/path/path';
-import R2Error from '../../../model/errors/R2Error';
+import { useGameExecutableDialog } from '../../composables/GameExecutableDialogComposable';
 import { State } from '../../../store';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+const { selectGameExecutable } = useGameExecutableDialog();
 
 const props = defineProps<{
     configuration: RunConfiguration;
@@ -28,28 +30,15 @@ const supportsAdditionalLaunchArgs = computed<boolean>(() =>
     draft.value.directExecutableLaunch || draft.value.platform !== Platform.EPIC_GAMES_STORE
 );
 
+function getPlatformKey(platform: Platform) {
+    return EnumResolver.from(Platform, platform);
+}
+
 async function browseForExecutable() {
-    const exeNames = activeGame.value.exeName;
-    const files = await InteractionProvider.instance.selectFile({
-        title: `Locate ${activeGame.value.displayName} executable`,
-        buttonLabel: "Select executable",
-        filters: [{
-            name: exeNames[0]!.split(".")[0]!,
-            extensions: exeNames.map(exeName => exeName.split(".")[1]!),
-        }],
-    });
-    if (files.length !== 1) {
-        return;
+    const executablePath = await selectGameExecutable(activeGame.value);
+    if (executablePath !== null) {
+        draft.value.overrideExecutablePath = executablePath;
     }
-    const fileName = path.basename(files[0]!).toLowerCase();
-    if (!exeNames.some(exeName => exeName.toLowerCase() === fileName)) {
-        store.commit('error/handleError', new R2Error(
-            "Invalid executable",
-            `The executable must be one of: ${exeNames.join(", ")}`,
-        ));
-        return;
-    }
-    draft.value.overrideExecutablePath = files[0]!;
 }
 </script>
 
@@ -61,11 +50,11 @@ async function browseForExecutable() {
         @close-modal="emits('cancel')"
     >
         <template v-slot:header>
-            <h2 class="modal-title">Edit run configuration</h2>
+            <h2 class="modal-title">{{ t('translations.modals.runConfiguration.edit.title') }}</h2>
         </template>
         <template v-slot:body>
             <div class="input-group margin-bottom">
-                <label for="run-configuration-name">Name</label>
+                <label for="run-configuration-name">{{ t('translations.modals.runConfiguration.edit.form.name') }}</label>
                 <input
                     v-model.trim="draft.name"
                     id="run-configuration-name"
@@ -75,7 +64,7 @@ async function browseForExecutable() {
                 />
             </div>
             <div class="input-group margin-bottom">
-                <label for="run-configuration-platform">Platform</label>
+                <label for="run-configuration-platform">{{ t('translations.modals.runConfiguration.edit.form.platform') }}</label>
                 <select
                     v-model="draft.platform"
                     id="run-configuration-platform"
@@ -86,13 +75,13 @@ async function browseForExecutable() {
                         :key="`run-configuration-platform--${storePlatform}`"
                         :value="storePlatform"
                     >
-                        {{ StorePlatform[storePlatform] }}
+                        {{ t(`translations.platforms.${getPlatformKey(storePlatform)}`) }}
                     </option>
                 </select>
             </div>
             <div class="margin-bottom" role="radiogroup" aria-labelledby="run-configuration-launch-mode-label">
                 <div class="input-group">
-                    <label id="run-configuration-launch-mode-label">Based on</label>
+                    <label id="run-configuration-launch-mode-label">{{ t('translations.modals.runConfiguration.edit.form.basedOn') }}</label>
                 </div>
                 <div>
                     <input
@@ -103,7 +92,7 @@ async function browseForExecutable() {
                         :value="true"
                     />
                     <label for="run-configuration-launch-mode-modded"><span class="margin-right margin-right--half-width"/>
-                        Start modded
+                        {{ t('translations.pages.manager.navigation.gameActions.startModded') }}
                     </label>
                 </div>
                 <div>
@@ -115,12 +104,12 @@ async function browseForExecutable() {
                         :value="false"
                     />
                     <label for="run-configuration-launch-mode-vanilla"><span class="margin-right margin-right--half-width"/>
-                        Start vanilla
+                        {{ t('translations.pages.manager.navigation.gameActions.startVanilla') }}
                     </label>
                 </div>
             </div>
             <div v-if="supportsAdditionalLaunchArgs" class="input-group margin-bottom">
-                <label for="run-configuration-launch-args">Additional launch arguments</label>
+                <label for="run-configuration-launch-args">{{ t('translations.modals.runConfiguration.edit.form.additionalLaunchArgs') }}</label>
                 <input
                     v-model.trim="draft.additionalLaunchArgs"
                     id="run-configuration-launch-args"
@@ -136,20 +125,20 @@ async function browseForExecutable() {
                     type="checkbox"
                     :class="['switch', { 'is-info': draft.directExecutableLaunch }]"
                 />
-                <label for="run-configuration-direct-launch">Launch the executable directly</label>
+                <label for="run-configuration-direct-launch">{{ t('translations.modals.runConfiguration.edit.form.directExecutableLaunch') }}</label>
             </div>
             <div v-if="draft.directExecutableLaunch" class="input-group">
-                <label for="run-configuration-executable-path">Executable path override</label>
+                <label for="run-configuration-executable-path">{{ t('translations.modals.runConfiguration.edit.form.executablePathOverride') }}</label>
                 <div class="path-row">
                     <input
                         id="run-configuration-executable-path"
                         class="input path-row__input"
                         type="text"
-                        :value="draft.overrideExecutablePath || 'Not set'"
+                        :value="draft.overrideExecutablePath || t('translations.pages.settings.actions.notSet')"
                         readonly
                     />
-                    <button class="button" @click="browseForExecutable">Browse</button>
-                    <button class="button" :disabled="!draft.overrideExecutablePath" @click="draft.overrideExecutablePath = null">Clear</button>
+                    <button class="button" @click="browseForExecutable">{{ t('translations.pages.settings.actions.browse') }}</button>
+                    <button class="button" :disabled="!draft.overrideExecutablePath" @click="draft.overrideExecutablePath = null">{{ t('translations.modals.runConfiguration.edit.actions.clear') }}</button>
                 </div>
             </div>
         </template>
@@ -160,14 +149,14 @@ async function browseForExecutable() {
                 :disabled="draft.name.length === 0"
                 @click="emits('save', draft)"
             >
-                Save
+                {{ t('translations.pages.configEditor.editConfig.actions.save') }}
             </button>
             <button
                 id="run-configuration-edit-modal-cancel-button"
                 class="button"
                 @click="emits('cancel')"
             >
-                Cancel
+                {{ t('translations.pages.configEditor.editConfig.actions.cancel') }}
             </button>
         </template>
     </ModalCard>
