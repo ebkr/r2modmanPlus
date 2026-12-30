@@ -17,7 +17,7 @@ import ManagerSettings from "../../r2mm/manager/ManagerSettings";
 
 export default class ModLinker {
 
-    public static async link(profile: ImmutableProfile, game: Game): Promise<string[] | R2Error> {
+    public static async link(profile: ImmutableProfile, game: Game, installDirectoryOverride?: string): Promise<string[] | R2Error> {
         if ([PackageLoader.BEPINEX, PackageLoader.BEPISLOADER].includes(game.packageLoader)) {
             if (['linux', 'darwin'].includes(appWindow.getPlatform())) {
                 const settings = await ManagerSettings.getSingleton(game);
@@ -28,7 +28,8 @@ export default class ModLinker {
                 }
             }
         }
-        const gameDirectory: string | R2Error = await GameDirectoryResolverProvider.instance.getDirectory(game);
+        const gameDirectory: string | R2Error = installDirectoryOverride
+            ?? await GameDirectoryResolverProvider.instance.getDirectory(game);
         if (gameDirectory instanceof R2Error) {
             return gameDirectory;
         }

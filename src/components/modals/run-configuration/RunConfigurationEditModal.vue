@@ -4,6 +4,7 @@ import ModalCard from '../../ModalCard.vue';
 import Game from '../../../model/game/Game';
 import { RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
 import { StorePlatform } from '../../../model/platform/StorePlatform';
+import { Platform } from '../../../model/schema/ThunderstoreSchema';
 import { getStore } from '../../../providers/generic/store/StoreProvider';
 import InteractionProvider from '../../../providers/ror2/system/InteractionProvider';
 import path from '../../../providers/node/path/path';
@@ -23,6 +24,9 @@ const store = getStore<State>();
 
 const activeGame = computed<Game>(() => store.state.activeGame);
 const draft = ref<RunConfiguration>({ ...props.configuration });
+const supportsAdditionalLaunchArgs = computed<boolean>(() =>
+    draft.value.directExecutableLaunch || draft.value.platform !== Platform.EPIC_GAMES_STORE
+);
 
 async function browseForExecutable() {
     const exeNames = activeGame.value.exeName;
@@ -115,7 +119,7 @@ async function browseForExecutable() {
                     </label>
                 </div>
             </div>
-            <div class="input-group margin-bottom">
+            <div v-if="supportsAdditionalLaunchArgs" class="input-group margin-bottom">
                 <label for="run-configuration-launch-args">Additional launch arguments</label>
                 <input
                     v-model.trim="draft.additionalLaunchArgs"

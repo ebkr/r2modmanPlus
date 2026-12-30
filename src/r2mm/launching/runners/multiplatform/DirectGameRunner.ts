@@ -9,6 +9,9 @@ import GameDirectoryResolverProvider from '../../../../providers/ror2/game/GameD
 import FsProvider from '../../../../providers/generic/file/FsProvider';
 import LoggerProvider, { LogSeverity } from '../../../../providers/ror2/logging/LoggerProvider';
 import ChildProcess from '../../../../providers/node/child_process/child_process';
+import path from '../../../../providers/node/path/path';
+import { getOverrideExecutablePath } from '../../../../utils/LaunchUtils';
+import { RunConfiguration } from '@r2/model/run-configuration/RunConfiguration';
 
 export default class DirectGameRunner extends GameRunnerProvider {
 
@@ -17,37 +20,47 @@ export default class DirectGameRunner extends GameRunnerProvider {
         return await GameInstructionParser.parseList(instructions.moddedParameterList!, game, profile);
     }
 
-    public async startModded(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startModded(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const args = await this.getGameArguments(game, profile);
         if (args instanceof R2Error) {
             return args
         }
-        return this.start(game, args);
+        return this.start(game, args, runConfig);
     }
 
-    public async startVanilla(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startVanilla(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const instructions = await GameInstructions.getInstructionsForGame(game, profile);
-        return this.start(game, instructions.vanillaParameterList);
+        return this.start(game, instructions.vanillaParameterList, runConfig);
     }
 
-    async start(game: Game, args: string[]): Promise<void | R2Error> {
+    async start(game: Game, args: string[], runConfig: RunConfiguration): Promise<void | R2Error> {
         return new Promise(async (resolve, reject) => {
             const settings = await ManagerSettings.getSingleton(game);
-            let gameDir = await GameDirectoryResolverProvider.instance.getDirectory(game);
+
+            const overridePath = getOverrideExecutablePath(runConfig);
+
+            let gameDir = overridePath
+                ? path.dirname(overridePath)
+                : await GameDirectoryResolverProvider.instance.getDirectory(game);
             if (gameDir instanceof R2Error) {
                 return resolve(gameDir);
             }
 
             gameDir = await FsProvider.instance.realpath(gameDir);
 
-            const gameExecutable = (await FsProvider.instance.readdir(gameDir))
-                .filter((x: string) => game.exeName.includes(x))[0];
+            const gameExecutable = overridePath
+                ? path.basename(overridePath)
+                : (await FsProvider.instance.readdir(gameDir))
+                    .filter((x: string) => game.exeName.includes(x))[0];
 
             const mappedArgs = args.map(value => `"${value}"`).join(' ');
+            const additionalArgs = [runConfig.additionalLaunchArgs, settings.getContext().gameSpecific.launchParameters]
+                .filter(Boolean)
+                .join(' ');
 
-            LoggerProvider.instance.Log(LogSeverity.INFO, `Running command: ${gameDir}/${gameExecutable} ${mappedArgs} ${settings.getContext().gameSpecific.launchParameters}`);
+            LoggerProvider.instance.Log(LogSeverity.INFO, `Running command: ${gameDir}/${gameExecutable} ${mappedArgs} ${additionalArgs}`);
 
-            const childProcess = ChildProcess.exec(`"${gameExecutable}" ${mappedArgs} ${settings.getContext().gameSpecific.launchParameters}`, {
+            const childProcess = ChildProcess.exec(`"${gameExecutable}" ${mappedArgs} ${additionalArgs}`, {
                 cwd: gameDir,
                 windowsHide: false,
             }, (err => {

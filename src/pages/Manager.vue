@@ -14,7 +14,6 @@
         <DownloadModVersionSelectModal />
         <UpdateAllInstalledModsModal />
         <ConcerningPackageReviewModal />
-        <RunConfigurationModal />
         <LaunchTypeModal v-if="canRenderLaunchTypeModal()" />
 
         <div class="router-view">
@@ -33,7 +32,6 @@ import DependencyStringsModal from '../components/modals/DependencyStringsModal.
 import SteamInstallationValidationModal from '../components/modals/SteamInstallationValidationModal.vue';
 import LaunchArgumentsModal from '../components/modals/LaunchArgumentsModal.vue';
 import ProfileCodeExportModal from '../components/modals/ProfileCodeExportModal.vue';
-import RunConfigurationModal from '../components/modals/run-configuration/RunConfigurationModal.vue';
 import SortModal from '../components/modals/SortModal.vue';
 import DownloadModVersionSelectModal from '../components/views/DownloadModVersionSelectModal.vue';
 import DownloadProgressModal from '../components/views/DownloadProgressModal.vue';

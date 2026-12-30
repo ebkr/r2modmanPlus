@@ -11,6 +11,7 @@ import LoggerProvider, { LogSeverity } from '../../../../providers/ror2/logging/
 import ChildProcess from '../../../../providers/node/child_process/child_process';
 import GameInstructions from '../../instructions/GameInstructions';
 import GameInstructionParser from '../../instructions/GameInstructionParser';
+import { RunConfiguration } from "@r2/model/run-configuration/RunConfiguration";
 
 export default class SteamGameRunner_Darwin extends GameRunnerProvider {
 
@@ -19,20 +20,20 @@ export default class SteamGameRunner_Darwin extends GameRunnerProvider {
         return await GameInstructionParser.parseList(instructions.moddedParameterList, game, profile);
     }
 
-    public async startModded(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startModded(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const args = await this.getGameArguments(game, profile);
         if (args instanceof R2Error) {
             return args
         }
-        return this.start(game, args);
+        return this.start(game, args, runConfig);
     }
 
-    public async startVanilla(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startVanilla(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const instructions = await GameInstructions.getInstructionsForGame(game, profile);
-        return this.start(game, instructions.vanillaParameterList);
+        return this.start(game, instructions.vanillaParameterList, runConfig);
     }
 
-    async start(game: Game, args: string[]): Promise<void | R2Error> {
+    async start(game: Game, args: string[], runConfig: RunConfiguration): Promise<void | R2Error> {
         const settings = await ManagerSettings.getSingleton(game);
         const steamDir = await GameDirectoryResolverProvider.instance.getSteamDirectory();
         if(steamDir instanceof R2Error) {
@@ -53,7 +54,10 @@ export default class SteamGameRunner_Darwin extends GameRunnerProvider {
 
         try{
             const mappedArgs = args.map(value => `"${value}"`).join(' ');
-            const cmd = `"${steamExecutable}/Contents/MacOS/steam_osx" -applaunch ${game.activePlatform.storeIdentifier} ${mappedArgs} ${settings.getContext().gameSpecific.launchParameters}`;
+            const additionalArgs = [runConfig.additionalLaunchArgs, settings.getContext().gameSpecific.launchParameters]
+                .filter(Boolean)
+                .join(' ');
+            const cmd = `"${steamExecutable}/Contents/MacOS/steam_osx" -applaunch ${game.activePlatform.storeIdentifier} ${mappedArgs} ${additionalArgs}`;
             LoggerProvider.instance.Log(LogSeverity.INFO, `Running command: ${cmd}`);
             await ChildProcess.exec(cmd);
         } catch(err){

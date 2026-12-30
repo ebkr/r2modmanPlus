@@ -17,6 +17,7 @@ import {LaunchType} from '../../../../model/real_enums/launch/LaunchType';
 import InteractionProvider from "../../../../providers/ror2/system/InteractionProvider";
 import PathResolver from "../../../manager/PathResolver";
 import { parse as parseShell } from "shell-quote";
+import { RunConfiguration } from '@r2/model/run-configuration/RunConfiguration';
 
 export default class SteamGameRunner_Linux extends GameRunnerProvider {
 
@@ -25,7 +26,7 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
         return await GameInstructionParser.parseList(instructions.moddedParameterList, game, profile);
     }
 
-    public async startModded(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startModded(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const settings = await ManagerSettings.getSingleton(game);
         const isProton = await getDeterminedLaunchType(game, settings.getLaunchType() || LaunchType.AUTO) === LaunchType.PROTON;
 
@@ -60,15 +61,15 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
         if (args instanceof R2Error) {
             return args
         }
-        return this.start(game, args, proxyArgs);
+        return this.start(game, args, proxyArgs, runConfig);
     }
 
-    public async startVanilla(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startVanilla(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const instructions = await GameInstructions.getInstructionsForGame(game, profile);
-        return this.start(game, instructions.vanillaParameterList, {});
+        return this.start(game, instructions.vanillaParameterList, {}, runConfig);
     }
 
-    async start(game: Game, args: string[], proxyArgs: Record<string, string>): Promise<void | R2Error> {
+    async start(game: Game, args: string[], proxyArgs: Record<string, string>, runConfig: RunConfiguration): Promise<void | R2Error> {
 
         const env = await InteractionProvider.instance.getEnvironmentVariables();
         if (env.STEAM_RUNTIME) { proxyArgs['STEAM_RUNTIME'] = `${env.STEAM_RUNTIME}` }
@@ -87,7 +88,9 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
         const executableNamePart = `"${steamExecutable}"`;
         const appLaunchPart = `-applaunch ${game.activePlatform.storeIdentifier}`;
         const modLoaderArgumentsPart = args.map(value => `"${value}"`).join(' ');
-        const userDefinedArgsPart = `${settings.getContext().gameSpecific.launchParameters}`;
+        const userDefinedArgsPart = [runConfig.additionalLaunchArgs, settings.getContext().gameSpecific.launchParameters]
+            .filter(Boolean)
+            .join(' ');
 
         const executionParts = [
             executableNamePart,

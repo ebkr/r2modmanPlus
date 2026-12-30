@@ -172,7 +172,7 @@ async function launchGame(mode: LaunchMode) {
         await throwIfNoGameDir(activeGame.value);
 
         if (mode === LaunchMode.MODDED) {
-            await linkProfileFiles(activeGame.value, profile.value.asImmutableProfile());
+            await linkProfileFiles(activeGame.value, profile.value.asImmutableProfile(), selectedRunConfiguration.value);
         }
 
         store.commit("openGameRunningModal");

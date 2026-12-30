@@ -39,8 +39,8 @@ export const launch = async (game: Game, profile: Profile, runConfig: RunConfigu
     }
 
     const error = (mode === LaunchMode.MODDED)
-        ? await runner.startModded(game, profile)
-        : await runner.startVanilla(game, profile);
+        ? await runner.startModded(game, profile, runConfig)
+        : await runner.startVanilla(game, profile, runConfig);
 
     if (error instanceof R2Error) {
         throw error;
@@ -72,10 +72,16 @@ export const getDefaultRunConfiguration = async (game: Game, mode: LaunchMode): 
     };
 };
 
-export const linkProfileFiles = async (game: Game, profile: ImmutableProfile): Promise<void> => {
-    const settings = await ManagerSettings.getSingleton(game);
+export const getOverrideExecutablePath = (runConfig: RunConfiguration): string | null => {
+    return runConfig.directExecutableLaunch ? runConfig.overrideExecutablePath : null;
+};
 
-    const newLinkedFiles = await ModLinker.link(profile, game);
+export const linkProfileFiles = async (game: Game, profile: ImmutableProfile, runConfig?: RunConfiguration): Promise<void> => {
+    const settings = await ManagerSettings.getSingleton(game);
+    const overridePath = runConfig ? getOverrideExecutablePath(runConfig) : null;
+    const linkPath = overridePath ? path.dirname(overridePath) : undefined;
+
+    const newLinkedFiles = await ModLinker.link(profile, game, linkPath);
     if (newLinkedFiles instanceof R2Error) {
         throw newLinkedFiles;
     }
