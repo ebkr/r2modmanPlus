@@ -34,6 +34,8 @@ export function useRunConfigurations() {
             additionalLaunchArgs: "",
             directExecutableLaunch: false,
             overrideExecutablePath: null,
+            instanceCount: 1,
+            instanceDelayMs: 0,
         };
     }
 

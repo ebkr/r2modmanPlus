@@ -57,7 +57,9 @@ export const getDefaultRunConfiguration = async (game: Game, mode: LaunchMode): 
             launchesModded: true,
             additionalLaunchArgs: '',
             directExecutableLaunch: false,
-            overrideExecutablePath: null
+            overrideExecutablePath: null,
+            instanceCount: 1,
+            instanceDelayMs: 0
         };
     }
     return {
@@ -68,12 +70,24 @@ export const getDefaultRunConfiguration = async (game: Game, mode: LaunchMode): 
         launchesModded: false,
         additionalLaunchArgs: '',
         directExecutableLaunch: false,
-        overrideExecutablePath: null
+        overrideExecutablePath: null,
+        instanceCount: 1,
+        instanceDelayMs: 0
     };
 };
 
 export const getOverrideExecutablePath = (runConfig: RunConfiguration): string | null => {
     return runConfig.directExecutableLaunch ? runConfig.overrideExecutablePath : null;
+};
+
+export const getInstanceCount = (runConfig: RunConfiguration): number => {
+    const instanceCount = runConfig.directExecutableLaunch ? Math.floor(Number(runConfig.instanceCount)) : 1;
+    return Number.isFinite(instanceCount) ? Math.max(1, instanceCount) : 1;
+};
+
+export const getInstanceDelayMs = (runConfig: RunConfiguration): number => {
+    const instanceDelayMs = Number(runConfig.instanceDelayMs);
+    return Number.isFinite(instanceDelayMs) ? Math.max(0, instanceDelayMs) : 0;
 };
 
 export const linkProfileFiles = async (game: Game, profile: ImmutableProfile, runConfig?: RunConfiguration): Promise<void> => {

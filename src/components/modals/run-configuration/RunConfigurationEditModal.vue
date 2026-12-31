@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import ModalCard from '../../ModalCard.vue';
 import Game from '../../../model/game/Game';
-import { RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
+import { MAX_INSTANCE_COUNT, RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
 import EnumResolver from '../../../model/enums/_EnumResolver';
 import { Platform } from '../../../model/schema/ThunderstoreSchema';
 import { getStore } from '../../../providers/generic/store/StoreProvider';
@@ -29,6 +29,22 @@ const draft = ref<RunConfiguration>({ ...props.configuration });
 const supportsAdditionalLaunchArgs = computed<boolean>(() =>
     draft.value.directExecutableLaunch || draft.value.platform !== Platform.EPIC_GAMES_STORE
 );
+const launchesMultipleInstances = computed<boolean>(() =>
+    draft.value.directExecutableLaunch && draft.value.instanceCount > 1
+);
+const isValid = computed<boolean>(() => {
+    if (draft.value.name.length === 0) {
+        return false;
+    }
+    if (!draft.value.directExecutableLaunch) {
+        return true;
+    }
+    const { instanceCount, instanceDelayMs } = draft.value;
+    if (!Number.isInteger(instanceCount) || instanceCount < 1 || instanceCount > MAX_INSTANCE_COUNT) {
+        return false;
+    }
+    return !launchesMultipleInstances.value || (Number.isInteger(instanceDelayMs) && instanceDelayMs >= 0);
+});
 
 function getPlatformKey(platform: Platform) {
     return EnumResolver.from(Platform, platform);
@@ -127,7 +143,7 @@ async function browseForExecutable() {
                 />
                 <label for="run-configuration-direct-launch">{{ t('translations.modals.runConfiguration.edit.form.directExecutableLaunch') }}</label>
             </div>
-            <div v-if="draft.directExecutableLaunch" class="input-group">
+            <div v-if="draft.directExecutableLaunch" class="input-group margin-bottom">
                 <label for="run-configuration-executable-path">{{ t('translations.modals.runConfiguration.edit.form.executablePathOverride') }}</label>
                 <div class="path-row">
                     <input
@@ -141,12 +157,35 @@ async function browseForExecutable() {
                     <button class="button" :disabled="!draft.overrideExecutablePath" @click="draft.overrideExecutablePath = null">{{ t('translations.modals.runConfiguration.edit.actions.clear') }}</button>
                 </div>
             </div>
+            <div v-if="draft.directExecutableLaunch" class="input-group">
+                <label for="run-configuration-instance-count">{{ t('translations.modals.runConfiguration.edit.form.instanceCount') }}</label>
+                <input
+                    v-model.number="draft.instanceCount"
+                    id="run-configuration-instance-count"
+                    class="input"
+                    type="number"
+                    min="1"
+                    :max="MAX_INSTANCE_COUNT"
+                    step="1"
+                />
+            </div>
+            <div v-if="launchesMultipleInstances" class="input-group margin-top">
+                <label for="run-configuration-instance-delay">{{ t('translations.modals.runConfiguration.edit.form.instanceDelay') }}</label>
+                <input
+                    v-model.number="draft.instanceDelayMs"
+                    id="run-configuration-instance-delay"
+                    class="input"
+                    type="number"
+                    min="0"
+                    step="100"
+                />
+            </div>
         </template>
         <template v-slot:footer>
             <button
                 id="run-configuration-edit-modal-save-button"
                 class="button is-info"
-                :disabled="draft.name.length === 0"
+                :disabled="!isValid"
                 @click="emits('save', draft)"
             >
                 {{ t('translations.pages.configEditor.editConfig.actions.save') }}

@@ -363,6 +363,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 arguments: 'Parametri:',
                 directLaunch: 'Lansare directă:',
                 executablePath: 'Calea executabilului:',
+                instances: 'Instanțe:',
+                instanceDelay: 'Întârziere între instanțe (ms):',
                 yes: 'Da',
                 no: 'Nu',
                 none: 'Niciunul',
@@ -381,6 +383,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 additionalLaunchArgs: 'Parametri de lansare suplimentari',
                 directExecutableLaunch: 'Lansează executabilul direct',
                 executablePathOverride: 'Cale personalizată pentru executabil',
+                instanceCount: 'Număr de instanțe',
+                instanceDelay: 'Întârziere între instanțe (ms)',
             },
             actions: {
                 clear: 'Curăță',

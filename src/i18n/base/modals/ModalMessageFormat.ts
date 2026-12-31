@@ -345,6 +345,8 @@ export type ModalMessageFormat = {
                 arguments: string;
                 directLaunch: string;
                 executablePath: string;
+                instances: string;
+                instanceDelay: string;
                 yes: string;
                 no: string;
                 none: string;
@@ -363,6 +365,8 @@ export type ModalMessageFormat = {
                 additionalLaunchArgs: string;
                 directExecutableLaunch: string;
                 executablePathOverride: string;
+                instanceCount: string;
+                instanceDelay: string;
             },
             actions: {
                 clear: string;

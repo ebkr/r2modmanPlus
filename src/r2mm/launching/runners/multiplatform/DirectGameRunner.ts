@@ -10,7 +10,8 @@ import FsProvider from '../../../../providers/generic/file/FsProvider';
 import LoggerProvider, { LogSeverity } from '../../../../providers/ror2/logging/LoggerProvider';
 import ChildProcess from '../../../../providers/node/child_process/child_process';
 import path from '../../../../providers/node/path/path';
-import { getOverrideExecutablePath } from '../../../../utils/LaunchUtils';
+import { getInstanceCount, getInstanceDelayMs, getOverrideExecutablePath } from '../../../../utils/LaunchUtils';
+import { sleep } from '../../../../utils/Common';
 import { RunConfiguration } from '@r2/model/run-configuration/RunConfiguration';
 
 export default class DirectGameRunner extends GameRunnerProvider {
@@ -34,33 +35,56 @@ export default class DirectGameRunner extends GameRunnerProvider {
     }
 
     async start(game: Game, args: string[], runConfig: RunConfiguration): Promise<void | R2Error> {
-        return new Promise(async (resolve, reject) => {
-            const settings = await ManagerSettings.getSingleton(game);
+        const settings = await ManagerSettings.getSingleton(game);
 
-            const overridePath = getOverrideExecutablePath(runConfig);
+        const overridePath = getOverrideExecutablePath(runConfig);
 
-            let gameDir = overridePath
-                ? path.dirname(overridePath)
-                : await GameDirectoryResolverProvider.instance.getDirectory(game);
-            if (gameDir instanceof R2Error) {
-                return resolve(gameDir);
+        let gameDir = overridePath
+            ? path.dirname(overridePath)
+            : await GameDirectoryResolverProvider.instance.getDirectory(game);
+        if (gameDir instanceof R2Error) {
+            return gameDir;
+        }
+
+        gameDir = await FsProvider.instance.realpath(gameDir);
+
+        const gameExecutable = overridePath
+            ? path.basename(overridePath)
+            : (await FsProvider.instance.readdir(gameDir))
+                .filter((x: string) => game.exeName.includes(x))[0];
+
+        const mappedArgs = args.map(value => `"${value}"`).join(' ');
+        const additionalArgs = [runConfig.additionalLaunchArgs, settings.getContext().gameSpecific.launchParameters]
+            .filter(Boolean)
+            .join(' ');
+
+        LoggerProvider.instance.Log(LogSeverity.INFO, `Running command: ${gameDir}/${gameExecutable} ${mappedArgs} ${additionalArgs}`);
+
+        const command = `"${gameExecutable}" ${mappedArgs} ${additionalArgs}`;
+        const instanceCount = getInstanceCount(runConfig);
+        const instanceDelayMs = getInstanceDelayMs(runConfig);
+
+        const instances: Promise<void>[] = [];
+        let hasFailed = false;
+        for (let instance = 0; instance < instanceCount && !hasFailed; instance++) {
+            if (instance > 0 && instanceDelayMs > 0) {
+                await sleep(instanceDelayMs);
+                if (hasFailed) {
+                    break;
+                }
             }
+            const running = this.runInstance(command, gameDir);
+            running.catch(() => {
+                hasFailed = true;
+            });
+            instances.push(running);
+        }
+        await Promise.all(instances);
+    }
 
-            gameDir = await FsProvider.instance.realpath(gameDir);
-
-            const gameExecutable = overridePath
-                ? path.basename(overridePath)
-                : (await FsProvider.instance.readdir(gameDir))
-                    .filter((x: string) => game.exeName.includes(x))[0];
-
-            const mappedArgs = args.map(value => `"${value}"`).join(' ');
-            const additionalArgs = [runConfig.additionalLaunchArgs, settings.getContext().gameSpecific.launchParameters]
-                .filter(Boolean)
-                .join(' ');
-
-            LoggerProvider.instance.Log(LogSeverity.INFO, `Running command: ${gameDir}/${gameExecutable} ${mappedArgs} ${additionalArgs}`);
-
-            const childProcess = ChildProcess.exec(`"${gameExecutable}" ${mappedArgs} ${additionalArgs}`, {
+    private runInstance(command: string, gameDir: string): Promise<void> {
+        return new Promise((resolve, reject) => {
+            ChildProcess.exec(command, {
                 cwd: gameDir,
                 windowsHide: false,
             }, (err => {

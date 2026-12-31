@@ -362,6 +362,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 arguments: '인수:',
                 directLaunch: '직접 실행:',
                 executablePath: '실행 파일 경로:',
+                instances: '인스턴스:',
+                instanceDelay: '인스턴스 간 지연 (ms):',
                 yes: '예',
                 no: '아니요',
                 none: '없음',
@@ -380,6 +382,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 additionalLaunchArgs: '추가 실행 인수',
                 directExecutableLaunch: '실행 파일을 직접 실행',
                 executablePathOverride: '실행 파일 경로 재정의',
+                instanceCount: '인스턴스 수',
+                instanceDelay: '인스턴스 간 지연 (ms)',
             },
             actions: {
                 clear: '지우기',

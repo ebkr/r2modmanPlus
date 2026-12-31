@@ -62,6 +62,8 @@ function getPlatformKey(platform: Platform) {
                                     <li><strong>{{ t('translations.modals.runConfiguration.list.details.arguments') }}</strong> {{ config.additionalLaunchArgs.trim().length > 0 ? config.additionalLaunchArgs : t('translations.modals.runConfiguration.list.details.none') }}</li>
                                     <li><strong>{{ t('translations.modals.runConfiguration.list.details.directLaunch') }}</strong> {{ config.directExecutableLaunch ? t('translations.modals.runConfiguration.list.details.yes') : t('translations.modals.runConfiguration.list.details.no') }}</li>
                                     <li v-if="config.directExecutableLaunch && config.overrideExecutablePath"><strong>{{ t('translations.modals.runConfiguration.list.details.executablePath') }}</strong> {{ config.overrideExecutablePath }}</li>
+                                    <li v-if="config.directExecutableLaunch"><strong>{{ t('translations.modals.runConfiguration.list.details.instances') }}</strong> {{ config.instanceCount }}</li>
+                                    <li v-if="config.directExecutableLaunch && config.instanceCount > 1"><strong>{{ t('translations.modals.runConfiguration.list.details.instanceDelay') }}</strong> {{ config.instanceDelayMs }}</li>
                                 </ul>
                             </div>
                         </template>

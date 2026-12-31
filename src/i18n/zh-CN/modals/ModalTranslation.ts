@@ -361,6 +361,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 arguments: '参数：',
                 directLaunch: '直接启动：',
                 executablePath: '可执行文件路径：',
+                instances: '实例数：',
+                instanceDelay: '实例间延迟（毫秒）：',
                 yes: '是',
                 no: '否',
                 none: '无',
@@ -379,6 +381,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 additionalLaunchArgs: '附加启动参数',
                 directExecutableLaunch: '直接启动可执行文件',
                 executablePathOverride: '自定义可执行文件路径',
+                instanceCount: '实例数量',
+                instanceDelay: '实例间延迟（毫秒）',
             },
             actions: {
                 clear: '清除',

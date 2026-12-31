@@ -362,6 +362,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 arguments: 'Arguments:',
                 directLaunch: 'Direct launch:',
                 executablePath: 'Executable path:',
+                instances: 'Instances:',
+                instanceDelay: 'Delay between instances (ms):',
                 yes: 'Yes',
                 no: 'No',
                 none: 'None',
@@ -380,6 +382,8 @@ export const ModalTranslation: ModalMessageFormat = {
                 additionalLaunchArgs: 'Additional launch arguments',
                 directExecutableLaunch: 'Launch the executable directly',
                 executablePathOverride: 'Executable path override',
+                instanceCount: 'Number of instances',
+                instanceDelay: 'Delay between instances (ms)',
             },
             actions: {
                 clear: 'Clear',

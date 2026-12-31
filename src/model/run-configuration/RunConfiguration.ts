@@ -9,4 +9,8 @@ export type RunConfiguration = {
   additionalLaunchArgs: string;
   directExecutableLaunch: boolean;
   overrideExecutablePath: string | null;
+  instanceCount: number;
+  instanceDelayMs: number;
 };
+
+export const MAX_INSTANCE_COUNT = 10;
