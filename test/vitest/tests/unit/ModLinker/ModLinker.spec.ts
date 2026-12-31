@@ -99,4 +99,12 @@ describe.skipIf(process.platform !== 'win32')('ModLinker', async () => {
         });
     });
 
+    test('Install to override directory instead of game directory', async () => {
+        const overrideDirectory = 'TEST_OVERRIDE_DIRECTORY';
+        await FileUtils.ensureDirectory(overrideDirectory);
+        expect(await FsProvider.instance.exists(path.join(overrideDirectory, 'test_file'))).toBeFalsy();
+        await ModLinker.link(Profile.getActiveAsImmutableProfile(), GameManager.defaultGame, overrideDirectory);
+        expect(await FsProvider.instance.exists(path.join(overrideDirectory, 'test_file'))).toBeTruthy();
+    });
+
 });

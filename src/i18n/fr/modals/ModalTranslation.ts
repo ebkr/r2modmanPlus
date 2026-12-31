@@ -348,6 +348,45 @@ export const ModalTranslation: ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: 'Nouvelle configuration',
+        list: {
+            title: 'Configurations de lancement',
+            noRunConfigurations: 'Vous n\'avez aucune configuration de lancement pour ce jeu',
+            details: {
+                platform: 'Plateforme :',
+                startModded: 'Démarrer moddé :',
+                arguments: 'Arguments :',
+                directLaunch: 'Lancement direct :',
+                executablePath: 'Chemin de l\'exécutable :',
+                instances: 'Instances :',
+                instanceDelay: 'Délai entre les instances (ms) :',
+                yes: 'Oui',
+                no: 'Non',
+                none: 'Aucun',
+            },
+            actions: {
+                edit: 'Modifier',
+                add: 'Ajouter une configuration de lancement',
+            },
+        },
+        edit: {
+            title: 'Modifier la configuration de lancement',
+            form: {
+                name: 'Nom',
+                platform: 'Plateforme',
+                basedOn: 'Basée sur',
+                additionalLaunchArgs: 'Arguments de lancement supplémentaires',
+                directExecutableLaunch: 'Lancer directement l\'exécutable',
+                executablePathOverride: 'Chemin personnalisé de l\'exécutable',
+                instanceCount: 'Nombre d\'instances',
+                instanceDelay: 'Délai entre les instances (ms)',
+            },
+            actions: {
+                clear: 'Effacer',
+            },
+        },
+    },
     platform: {
         header: "Sélectionnez le magasin pour vos jeux",
         selectAction: "Sélectionnez le magasin"

@@ -7,6 +7,8 @@
             <router-view />
         </div>
         <GameRunningModal :activeGame="store.state.activeGame" />
+        <RunConfigurationModal />
+        <IncorrectGameDirectoryModal />
     </div>
 </template>
 
@@ -14,6 +16,8 @@
 
 import NavigationMenu from './NavigationMenu.vue';
 import GameRunningModal from '../modals/GameRunningModal.vue';
+import RunConfigurationModal from '../modals/run-configuration/RunConfigurationModal.vue';
+import IncorrectGameDirectoryModal from '../modals/IncorrectGameDirectoryModal.vue';
 import { getStore } from '../../providers/generic/store/StoreProvider';
 import { State } from '../../store';
 

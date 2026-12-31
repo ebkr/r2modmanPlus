@@ -10,6 +10,11 @@ import ConflictManagementProvider from './installing/ConflictManagementProvider'
 
 export default class ProviderUtils {
 
+    public static applyGamePlatform(game: Game, platform: Platform) {
+        ProviderUtils.setupGameProviders(game, platform);
+        game.setActivePlatformByStore(platform);
+    }
+
     public static setupGameProviders(game: Game, platform: Platform) {
         const runner = PlatformInterceptorProvider.instance.getRunnerForPlatform(platform, game.packageLoader);
 

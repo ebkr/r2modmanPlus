@@ -334,6 +334,45 @@ export type ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: string;
+        list: {
+            title: string;
+            noRunConfigurations: string;
+            details: {
+                platform: string;
+                startModded: string;
+                arguments: string;
+                directLaunch: string;
+                executablePath: string;
+                instances: string;
+                instanceDelay: string;
+                yes: string;
+                no: string;
+                none: string;
+            },
+            actions: {
+                edit: string;
+                add: string;
+            },
+        },
+        edit: {
+            title: string;
+            form: {
+                name: string;
+                platform: string;
+                basedOn: string;
+                additionalLaunchArgs: string;
+                directExecutableLaunch: string;
+                executablePathOverride: string;
+                instanceCount: string;
+                instanceDelay: string;
+            },
+            actions: {
+                clear: string;
+            },
+        },
+    },
     platform: {
         header: string;
         selectAction: string;

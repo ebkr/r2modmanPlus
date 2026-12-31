@@ -5,9 +5,12 @@
                 <p class="menu-label">{{ activeGame.displayName }}</p>
                 <div class="launch-control">
                     <div class="launch-split">
-                        <button class="launch-split__start" @click="launchGame(selectedMode)">
+                        <button class="launch-split__start" @click="launchGame(launchMode)">
                             <i class="fas fa-play fa-fw" />
-                            <span>
+                            <span v-if="selectedRunConfiguration" class="run-configuration-name">
+                                {{ selectedRunConfiguration.name }}
+                            </span>
+                            <span v-else>
                                 {{ selectedMode === LaunchMode.MODDED
                                     ? t('translations.pages.manager.navigation.gameActions.startModded')
                                     : t('translations.pages.manager.navigation.gameActions.startVanilla') }}
@@ -23,16 +26,32 @@
                             </template>
                             <template #popper>
                                 <ul class="menu-list">
-                                    <li v-if="selectedMode === LaunchMode.VANILLA">
-                                        <a v-close-popper @click="selectedMode = LaunchMode.MODDED">
+                                    <li v-if="selectedRunConfiguration || selectedMode === LaunchMode.VANILLA">
+                                        <a v-close-popper @click="selectLaunchMode(LaunchMode.MODDED)">
                                             <i class="fas fa-play fa-fw" />
                                             {{ t('translations.pages.manager.navigation.gameActions.startModded') }}
                                         </a>
                                     </li>
-                                    <li v-else>
-                                        <a v-close-popper @click="selectedMode = LaunchMode.VANILLA">
+                                    <li v-if="selectedRunConfiguration || selectedMode === LaunchMode.MODDED">
+                                        <a v-close-popper @click="selectLaunchMode(LaunchMode.VANILLA)">
                                             <i class="fas fa-play fa-fw" />
                                             {{ t('translations.pages.manager.navigation.gameActions.startVanilla') }}
+                                        </a>
+                                    </li>
+                                    <template v-if="unselectedRunConfigurations.length > 0">
+                                        <hr class="menu-divider"/>
+                                        <li v-for="config in unselectedRunConfigurations" :key="config.id">
+                                            <a v-close-popper class="run-configuration-name" @click="selectedRunConfigurationId = config.id">
+                                                <i class="far fa-play-circle" />
+                                                {{ config.name }}
+                                            </a>
+                                        </li>
+                                    </template>
+                                    <hr class="menu-divider"/>
+                                    <li>
+                                        <a v-close-popper class="sub-action" @click="openRunConfigurationModal">
+                                            <i class="fas fa-bars fa-fw" />
+                                            {{ t('translations.pages.manager.navigation.gameActions.runConfigurations') }}
                                         </a>
                                     </li>
                                 </ul>
@@ -100,10 +119,10 @@ import Game from '../../model/game/Game';
 import Profile from '../../model/Profile';
 import {
     LaunchMode,
+    ensureLaunchDirectory,
+    getDefaultRunConfiguration,
     launch,
-    linkProfileFiles,
-    setGameDirIfUnset,
-    throwIfNoGameDir
+    linkProfileFiles
  } from '../../utils/LaunchUtils';
 import { ref, computed } from 'vue';
 import { getStore } from '../../providers/generic/store/StoreProvider';
@@ -112,13 +131,31 @@ import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import ActivityDropdown from '../v2/ActivityDropdown.vue';
 import { useModFiltersComposable } from '../composables/ModFiltersComposable';
+import { RunConfigurationModalOpen } from '../modals/run-configuration/RunConfigurationRefs';
+import { useRunConfigurations } from '../composables/RunConfigurationComposable';
+import ProviderUtils from '../../providers/generic/ProviderUtils';
 
 const store = getStore<State>();
 const router = useRouter();
 const { filteredModCount } = useModFiltersComposable();
 const { t } = useI18n();
+const { runConfigurations } = useRunConfigurations();
 
 const selectedMode = ref<LaunchMode>(LaunchMode.MODDED);
+const selectedRunConfigurationId = ref<string | null>(null);
+
+const selectedRunConfiguration = computed(() => {
+    return runConfigurations.value.find(config => config.id === selectedRunConfigurationId.value);
+});
+const unselectedRunConfigurations = computed(() => {
+    return runConfigurations.value.filter(config => config !== selectedRunConfiguration.value);
+});
+const launchMode = computed<LaunchMode>(() => {
+    if (selectedRunConfiguration.value === undefined) {
+        return selectedMode.value;
+    }
+    return selectedRunConfiguration.value.launchesModded ? LaunchMode.MODDED : LaunchMode.VANILLA;
+});
 
 const activeGame = computed<Game>(() => store.state.activeGame);
 const profile = computed<Profile>(() => store.getters['profile/activeProfile']);
@@ -131,19 +168,35 @@ function getTagLinkClasses(routeNames: string[]) {
 
 async function launchGame(mode: LaunchMode) {
     try {
-        await setGameDirIfUnset(activeGame.value);
-        await throwIfNoGameDir(activeGame.value);
+        let runConfig = selectedRunConfiguration.value;
+        if (runConfig === undefined) {
+            runConfig = await getDefaultRunConfiguration(activeGame.value, mode);
+        }
 
-        if (mode === LaunchMode.MODDED) {
-            await linkProfileFiles(activeGame.value, profile.value.asImmutableProfile());
+        await ProviderUtils.applyGamePlatform(activeGame.value, runConfig.platform);
+        await store.dispatch('setActiveGame', activeGame.value);
+
+        await ensureLaunchDirectory(activeGame.value, runConfig);
+
+        if (runConfig.launchesModded) {
+            await linkProfileFiles(activeGame.value, profile.value.asImmutableProfile(), runConfig);
         }
 
         store.commit("openGameRunningModal");
-        await launch(activeGame.value, profile.value, mode);
+        await launch(activeGame.value, profile.value, runConfig);
     } catch (error) {
         store.commit("closeGameRunningModal");
         store.commit("error/handleError", R2Error.fromThrownValue(error));
     }
+}
+
+function selectLaunchMode(mode: LaunchMode) {
+    selectedMode.value = mode;
+    selectedRunConfigurationId.value = null;
+}
+
+function openRunConfigurationModal() {
+    RunConfigurationModalOpen.value = true;
 }
 
 </script>
@@ -164,6 +217,10 @@ hr {
     border-radius: 6px;
     overflow: hidden;
     width: 100%;
+}
+
+.launch-split :deep(.v-popper) {
+    display: flex;
 }
 
 .launch-split__start {
@@ -257,9 +314,15 @@ hr {
     }
 }
 
+.run-configuration-name {
+    max-width: 12rem;
+    overflow-wrap: anywhere;
+}
+
 .sub-action {
     font-size: 0.8rem;
     opacity: 0.8;
+    color: var(--v2-text-secondary);
 }
 
 .tagged-link__content {
@@ -269,6 +332,10 @@ hr {
 .profile-select {
     padding: 0.2rem 0.1rem;
     width: 100px;
+}
+
+.menu-divider {
+    margin: 0.25rem 0.2rem;
 }
 
 </style>

@@ -2,7 +2,6 @@
     <ManagerActivityBar />
 	<div class="manager-main-view">
         <CategoryFilterModal />
-        <IncorrectGameDirectoryModal />
         <IncorrectSteamDirectoryModal />
         <LaunchArgumentsModal />
         <DependencyStringsModal />
@@ -13,7 +12,7 @@
         <DownloadProgressModal />
         <DownloadModVersionSelectModal />
         <UpdateAllInstalledModsModal />
-        <ConcerningPackageReviewModal/>
+        <ConcerningPackageReviewModal />
         <LaunchTypeModal v-if="canRenderLaunchTypeModal()" />
 
         <div class="router-view">
@@ -26,7 +25,6 @@
 import { onUnmounted, ref } from 'vue';
 import LocalFileImportModal from '../components/importing/LocalFileImportModal.vue';
 import CategoryFilterModal from '../components/modals/CategoryFilterModal.vue';
-import IncorrectGameDirectoryModal from '../components/modals/IncorrectGameDirectoryModal.vue';
 import IncorrectSteamDirectoryModal from '../components/modals/IncorrectSteamDirectoryModal.vue';
 import DependencyStringsModal from '../components/modals/DependencyStringsModal.vue';
 import SteamInstallationValidationModal from '../components/modals/SteamInstallationValidationModal.vue';

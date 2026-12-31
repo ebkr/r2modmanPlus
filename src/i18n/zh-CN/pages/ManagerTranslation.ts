@@ -4,7 +4,8 @@ export const ManagerTranslation: ManagerMessageFormat = {
     navigation: {
         gameActions: {
             startModded: '启动模组',
-            startVanilla: '启动原版'
+            startVanilla: '启动原版',
+            runConfigurations: '启动配置……'
         },
         modsActions: {
             label: '模组',

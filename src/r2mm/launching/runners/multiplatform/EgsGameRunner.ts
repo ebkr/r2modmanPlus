@@ -11,6 +11,7 @@ import { getUnityDoorstopVersion } from '../../../../utils/UnityDoorstopUtils';
 import path from '../../../../providers/node/path/path';
 import ModLinker from '../../../../r2mm/manager/ModLinker';
 import { buildConfigurationFileFromPath, saveConfigurationFile } from '../../../../utils/ConfigUtils';
+import { RunConfiguration } from '@r2/model/run-configuration/RunConfiguration';
 
 export type EgsInstallationListEntry = {
     InstallLocation: string;
@@ -32,7 +33,7 @@ export default class EgsGameRunner extends GameRunnerProvider {
         return await GameInstructionParser.parseList(instructions.moddedParameterList, game, profile);
     }
 
-    public async startModded(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startModded(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const args = await this.getGameArguments(game, profile);
         if (args instanceof R2Error) {
             return args
@@ -44,7 +45,7 @@ export default class EgsGameRunner extends GameRunnerProvider {
         return this.start(game, args);
     }
 
-    public async startVanilla(game: Game, profile: Profile): Promise<void | R2Error> {
+    public async startVanilla(game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void | R2Error> {
         const instructions = await GameInstructions.getInstructionsForGame(game, profile);
         if (game.packageLoader === PackageLoader.BEPINEX) {
             await this.setDoorstopEnabled(profile, game, false);

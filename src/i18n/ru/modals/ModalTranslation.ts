@@ -351,6 +351,45 @@ export const ModalTranslation: ModalMessageFormat = {
             }
         }
     },
+    runConfiguration: {
+        defaultName: 'Новая конфигурация',
+        list: {
+            title: 'Конфигурации запуска',
+            noRunConfigurations: 'У вас нет конфигураций запуска для этой игры',
+            details: {
+                platform: 'Платформа:',
+                startModded: 'Запуск с модами:',
+                arguments: 'Параметры:',
+                directLaunch: 'Прямой запуск:',
+                executablePath: 'Путь к исполняемому файлу:',
+                instances: 'Экземпляры:',
+                instanceDelay: 'Задержка между экземплярами (мс):',
+                yes: 'Да',
+                no: 'Нет',
+                none: 'Нет',
+            },
+            actions: {
+                edit: 'Редактировать',
+                add: 'Добавить конфигурацию запуска',
+            },
+        },
+        edit: {
+            title: 'Редактировать конфигурацию запуска',
+            form: {
+                name: 'Название',
+                platform: 'Платформа',
+                basedOn: 'На основе',
+                additionalLaunchArgs: 'Дополнительные параметры запуска',
+                directExecutableLaunch: 'Запускать исполняемый файл напрямую',
+                executablePathOverride: 'Свой путь к исполняемому файлу',
+                instanceCount: 'Количество экземпляров',
+                instanceDelay: 'Задержка между экземплярами (мс)',
+            },
+            actions: {
+                clear: 'Очистить',
+            },
+        },
+    },
     platform: {
         header: "Какой магазин управляет вашей игрой?",
         selectAction: "Выбрать платформу",

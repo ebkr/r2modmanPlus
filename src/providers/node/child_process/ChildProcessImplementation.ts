@@ -12,5 +12,6 @@ export const NodeChildProcessImplementation: NodeChildProcessProvider = {
                 }
             });
     },
+    spawn: (path, options) => window.node.child_process.spawn(path, options),
     spawnSync: (path, args, options) => window.node.child_process.spawnSync(path, args, options),
 }
