@@ -12,5 +12,3 @@ export type RunConfiguration = {
   instanceCount: number;
   instanceDelayMs: number;
 };
-
-export const MAX_INSTANCE_COUNT = 10;

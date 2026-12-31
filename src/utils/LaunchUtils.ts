@@ -19,6 +19,8 @@ import PlatformInterceptorProvider from '@r2/providers/generic/game/platform_int
 
 export enum LaunchMode { VANILLA, MODDED };
 
+export const MAX_INSTANCE_COUNT = 10;
+
 export const OnGameLaunch = new TypedEventEmitter<{ game: Game, profile: Profile, mode: LaunchMode }>();
 
 export const launch = async (game: Game, profile: Profile, runConfig: RunConfiguration): Promise<void> => {
@@ -48,12 +50,18 @@ export const launch = async (game: Game, profile: Profile, runConfig: RunConfigu
 };
 
 export const getDefaultRunConfiguration = async (game: Game, mode: LaunchMode): Promise<RunConfiguration> => {
+    const settings = await ManagerSettings.getSingleton(game);
+    const lastSelectedPlatform = settings.getLastSelectedPlatform();
+    const platform = lastSelectedPlatform
+        ? Platform[lastSelectedPlatform as unknown as keyof typeof Platform]
+        : game.activePlatform.storePlatform;
+
     if (mode === LaunchMode.MODDED) {
         return {
             id: crypto.randomUUID(),
             gameIdentifier: game.settingsIdentifier,
             name: 'Modded',
-            platform: game.activePlatform.storePlatform,
+            platform,
             launchesModded: true,
             additionalLaunchArgs: '',
             directExecutableLaunch: false,
@@ -66,7 +74,7 @@ export const getDefaultRunConfiguration = async (game: Game, mode: LaunchMode): 
         id: crypto.randomUUID(),
         gameIdentifier: game.settingsIdentifier,
         name: 'Vanilla',
-        platform: game.activePlatform.storePlatform,
+        platform,
         launchesModded: false,
         additionalLaunchArgs: '',
         directExecutableLaunch: false,
@@ -82,7 +90,7 @@ export const getOverrideExecutablePath = (runConfig: RunConfiguration): string |
 
 export const getInstanceCount = (runConfig: RunConfiguration): number => {
     const instanceCount = runConfig.directExecutableLaunch ? Math.floor(Number(runConfig.instanceCount)) : 1;
-    return Number.isFinite(instanceCount) ? Math.max(1, instanceCount) : 1;
+    return Number.isFinite(instanceCount) ? Math.min(MAX_INSTANCE_COUNT, Math.max(1, instanceCount)) : 1;
 };
 
 export const getInstanceDelayMs = (runConfig: RunConfiguration): number => {
@@ -115,6 +123,23 @@ export const syncProfileRootFiles = async (game: Game, profile: ImmutableProfile
     } catch (e) {
         console.warn('Failed to sync root mod files to game directory:', e);
     }
+};
+
+export const ensureLaunchDirectory = async (game: Game, runConfig: RunConfiguration): Promise<void> => {
+    const overridePath = getOverrideExecutablePath(runConfig);
+    if (overridePath) {
+        if (!(await FsProvider.instance.exists(overridePath))) {
+            throw new R2Error(
+                `Failed to start ${game.displayName}`,
+                `The executable override path does not exist: ${overridePath}`,
+                'Update the run configuration and select a valid game executable.'
+            );
+        }
+        return;
+    }
+
+    await setGameDirIfUnset(game);
+    await throwIfNoGameDir(game);
 };
 
 export const setGameDirIfUnset = async (game: Game): Promise<void> => {

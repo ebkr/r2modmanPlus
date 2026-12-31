@@ -17,7 +17,7 @@ import SettingsRedirectGameDirectoryResolver from '../../../stubs/providers/Sett
 import StubLoggerProvider from '../../../stubs/providers/stub.LoggerProvider';
 import { TestPathProvider } from '../../../stubs/providers/node/Node.Path.Provider';
 
-type ExecCall = {
+type SpawnCall = {
     command: string;
     cwd: string;
     startedAt: number;
@@ -27,8 +27,8 @@ const OVERRIDE_DIRECTORY = 'TEST_OVERRIDE_DIRECTORY';
 
 describe('DirectGameRunner', () => {
 
-    let execCalls: ExecCall[] = [];
-    let execError: Error | null = null;
+    let spawnCalls: SpawnCall[] = [];
+    let spawnError: Error | null = null;
 
     function buildRunConfiguration(overrides: Partial<RunConfiguration>): RunConfiguration {
         const game = GameManager.defaultGame;
@@ -83,48 +83,51 @@ describe('DirectGameRunner', () => {
         provideChildProcessImplementation(() => ({
             execSync: () => '',
             spawnSync: () => '',
-            exec: async (command, options, callback) => {
-                execCalls.push({ command, cwd: options.cwd, startedAt: Date.now() });
-                callback?.(execError as unknown as Error);
+            exec: async () => {},
+            spawn: async (command, options) => {
+                spawnCalls.push({ command, cwd: options.cwd, startedAt: Date.now() });
+                if (spawnError) {
+                    throw spawnError;
+                }
             },
         }));
     });
 
     beforeEach(() => {
-        execCalls = [];
-        execError = null;
+        spawnCalls = [];
+        spawnError = null;
     });
 
     test('Starts a single instance from the override executable folder', async () => {
         await new DirectGameRunner().start(GameManager.defaultGame, [], buildRunConfiguration({}));
-        expect(execCalls.length).toBe(1);
-        expect(execCalls[0]!.cwd).toBe(OVERRIDE_DIRECTORY);
-        expect(execCalls[0]!.command).toContain(GameManager.defaultGame.exeName[0]!);
+        expect(spawnCalls.length).toBe(1);
+        expect(spawnCalls[0]!.cwd).toBe(OVERRIDE_DIRECTORY);
+        expect(spawnCalls[0]!.command).toContain(GameManager.defaultGame.exeName[0]!);
     });
 
     test('Starts the configured number of instances', async () => {
         await new DirectGameRunner().start(GameManager.defaultGame, [], buildRunConfiguration({ instanceCount: 3 }));
-        expect(execCalls.length).toBe(3);
-        expect(new Set(execCalls.map(call => call.command)).size).toBe(1);
+        expect(spawnCalls.length).toBe(3);
+        expect(new Set(spawnCalls.map(call => call.command)).size).toBe(1);
     });
 
     test('Waits for the delay between instances', async () => {
         await new DirectGameRunner().start(GameManager.defaultGame, [], buildRunConfiguration({ instanceCount: 2, instanceDelayMs: 100 }));
-        expect(execCalls.length).toBe(2);
-        expect(execCalls[1]!.startedAt - execCalls[0]!.startedAt).toBeGreaterThanOrEqual(90);
+        expect(spawnCalls.length).toBe(2);
+        expect(spawnCalls[1]!.startedAt - spawnCalls[0]!.startedAt).toBeGreaterThanOrEqual(90);
     });
 
     test('Starts a single instance when not launching the executable directly', async () => {
         await new DirectGameRunner().start(GameManager.defaultGame, [], buildRunConfiguration({ directExecutableLaunch: false, instanceCount: 3 }));
-        expect(execCalls.length).toBe(1);
-        expect(execCalls[0]!.cwd).toBe('TEST_GAME_DIRECTORY');
+        expect(spawnCalls.length).toBe(1);
+        expect(spawnCalls[0]!.cwd).toBe('TEST_GAME_DIRECTORY');
     });
 
     test('Stops starting instances after a failure', async () => {
-        execError = new Error('Failed to start');
-        const start = new DirectGameRunner().start(GameManager.defaultGame, [], buildRunConfiguration({ instanceCount: 3, instanceDelayMs: 20 }));
-        await expect(start).rejects.toBeInstanceOf(R2Error);
-        expect(execCalls.length).toBe(1);
+        spawnError = new Error('Failed to start');
+        const error = await new DirectGameRunner().start(GameManager.defaultGame, [], buildRunConfiguration({ instanceCount: 3, instanceDelayMs: 20 }));
+        expect(error).toBeInstanceOf(R2Error);
+        expect(spawnCalls.length).toBe(1);
     });
 
 });

@@ -17,4 +17,20 @@ export function hookChildProcessIpc(browserWindow: BrowserWindow) {
             });
         })
     })
+
+    ipcMain.handle("node:child_process:spawn", (event, path, options) => {
+        return new Promise<void>((resolve, reject) => {
+            const child = ChildProcess.spawn(path, {
+                ...options,
+                shell: true,
+                stdio: "ignore"
+            });
+            child.once("error", err => {
+                reject(err);
+            });
+            child.once("spawn", () => {
+                resolve();
+            });
+        })
+    })
 }

@@ -119,11 +119,10 @@ import Game from '../../model/game/Game';
 import Profile from '../../model/Profile';
 import {
     LaunchMode,
+    ensureLaunchDirectory,
     getDefaultRunConfiguration,
     launch,
-    linkProfileFiles,
-    setGameDirIfUnset,
-    throwIfNoGameDir
+    linkProfileFiles
  } from '../../utils/LaunchUtils';
 import { ref, computed } from 'vue';
 import { getStore } from '../../providers/generic/store/StoreProvider';
@@ -134,6 +133,7 @@ import ActivityDropdown from '../v2/ActivityDropdown.vue';
 import { useModFiltersComposable } from '../composables/ModFiltersComposable';
 import { RunConfigurationModalOpen } from '../modals/run-configuration/RunConfigurationRefs';
 import { useRunConfigurations } from '../composables/RunConfigurationComposable';
+import ProviderUtils from '../../providers/generic/ProviderUtils';
 
 const store = getStore<State>();
 const router = useRouter();
@@ -168,22 +168,22 @@ function getTagLinkClasses(routeNames: string[]) {
 
 async function launchGame(mode: LaunchMode) {
     try {
-        await setGameDirIfUnset(activeGame.value);
-        await throwIfNoGameDir(activeGame.value);
+        let runConfig = selectedRunConfiguration.value;
+        if (runConfig === undefined) {
+            runConfig = await getDefaultRunConfiguration(activeGame.value, mode);
+        }
 
-        if (mode === LaunchMode.MODDED) {
-            await linkProfileFiles(activeGame.value, profile.value.asImmutableProfile(), selectedRunConfiguration.value);
+        await ProviderUtils.applyGamePlatform(activeGame.value, runConfig.platform);
+        await store.dispatch('setActiveGame', activeGame.value);
+
+        await ensureLaunchDirectory(activeGame.value, runConfig);
+
+        if (runConfig.launchesModded) {
+            await linkProfileFiles(activeGame.value, profile.value.asImmutableProfile(), runConfig);
         }
 
         store.commit("openGameRunningModal");
-
-        if (selectedRunConfiguration.value) {
-            await launch(activeGame.value, profile.value, selectedRunConfiguration.value);
-        } else {
-            const defaultConfig = await getDefaultRunConfiguration(activeGame.value, mode);
-            await launch(activeGame.value, profile.value, defaultConfig);
-        }
-
+        await launch(activeGame.value, profile.value, runConfig);
     } catch (error) {
         store.commit("closeGameRunningModal");
         store.commit("error/handleError", R2Error.fromThrownValue(error));

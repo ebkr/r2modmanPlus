@@ -2,7 +2,8 @@
 import { computed, ref } from 'vue';
 import ModalCard from '../../ModalCard.vue';
 import Game from '../../../model/game/Game';
-import { MAX_INSTANCE_COUNT, RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
+import { RunConfiguration } from '../../../model/run-configuration/RunConfiguration';
+import { MAX_INSTANCE_COUNT } from '../../../utils/LaunchUtils';
 import EnumResolver from '../../../model/enums/_EnumResolver';
 import { Platform } from '../../../model/schema/ThunderstoreSchema';
 import { getStore } from '../../../providers/generic/store/StoreProvider';

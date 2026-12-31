@@ -123,7 +123,7 @@ export function useGameSelectionComposable() {
         const platform = selectedPlatform.value as Platform;
 
         try {
-            ProviderUtils.setupGameProviders(selectedGame.value as Game, platform);
+            await ProviderUtils.applyGamePlatform(selectedGame.value as Game, platform);
         } catch (error) {
             if (error instanceof R2Error) {
                 store.commit('error/handleError', error);

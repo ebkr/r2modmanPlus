@@ -64,38 +64,27 @@ export default class DirectGameRunner extends GameRunnerProvider {
         const instanceCount = getInstanceCount(runConfig);
         const instanceDelayMs = getInstanceDelayMs(runConfig);
 
-        const instances: Promise<void>[] = [];
-        let hasFailed = false;
-        for (let instance = 0; instance < instanceCount && !hasFailed; instance++) {
+        for (let instance = 0; instance < instanceCount; instance++) {
             if (instance > 0 && instanceDelayMs > 0) {
                 await sleep(instanceDelayMs);
-                if (hasFailed) {
-                    break;
-                }
             }
-            const running = this.runInstance(command, gameDir);
-            running.catch(() => {
-                hasFailed = true;
-            });
-            instances.push(running);
+            const error = await this.runInstance(command, gameDir);
+            if (error instanceof R2Error) {
+                return error;
+            }
         }
-        await Promise.all(instances);
     }
 
-    private runInstance(command: string, gameDir: string): Promise<void> {
-        return new Promise((resolve, reject) => {
-            ChildProcess.exec(command, {
+    private async runInstance(command: string, gameDir: string): Promise<void | R2Error> {
+        try {
+            await ChildProcess.spawn(command, {
                 cwd: gameDir,
                 windowsHide: false,
-            }, (err => {
-                if (err !== null) {
-                    LoggerProvider.instance.Log(LogSeverity.ACTION_STOPPED, 'Error was thrown whilst starting modded');
-                    LoggerProvider.instance.Log(LogSeverity.ERROR, err.message);
-                    const r2err = new R2Error('Error starting the game', err.message, 'Ensure that the game folder has been set correctly in the settings');
-                    return reject(r2err);
-                }
-                return resolve();
-            }));
-        });
+            });
+        } catch (err) {
+            LoggerProvider.instance.Log(LogSeverity.ACTION_STOPPED, 'Error was thrown whilst starting modded');
+            LoggerProvider.instance.Log(LogSeverity.ERROR, (err as Error).message);
+            return new R2Error('Error starting the game', (err as Error).message, 'Ensure that the game folder has been set correctly in the settings');
+        }
     }
 }
