@@ -32,8 +32,7 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
         let proxyArgs: Record<string, string> = {};
 
         if (isProton) {
-            // BepInEx uses winhttp, GDWeave and GDPatch use winmm. More can be added later.
-            const proxyDll = [PackageLoader.GDWEAVE, PackageLoader.GDPATCH].includes(game.packageLoader) ? "winmm" : "winhttp";
+            const proxyDll = this.getProxyDll(game.packageLoader);
             const promise = await this.ensureWineWillLoadDllOverride(game, proxyDll);
             if (promise instanceof R2Error) {
                 // We no longer want to display an error as launch args should be set correctly.
@@ -146,6 +145,20 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
             LoggerProvider.instance.Log(LogSeverity.ACTION_STOPPED, 'Error was thrown whilst starting the game');
             LoggerProvider.instance.Log(LogSeverity.ERROR, (err as Error).message);
             throw new R2Error('Error starting Steam', (err as Error).message, 'Ensure that the Steam folder has been set correctly in the settings');
+        }
+    }
+
+    // The DLL that the mod loader proxies, which Wine must load as native instead of its builtin.
+    private getProxyDll(loader: PackageLoader): string {
+        switch (loader) {
+            case PackageLoader.GDWEAVE:
+            case PackageLoader.GDPATCH:
+                return "winmm";
+            case PackageLoader.SHIMLOADER:
+                return "dwmapi";
+            default:
+                // BepInEx and others use winhttp.
+                return "winhttp";
         }
     }
 

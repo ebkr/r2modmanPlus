@@ -2,14 +2,25 @@ import GameInstructionGenerator from '../GameInstructionGenerator';
 import {GameInstruction} from '../../GameInstructions';
 import Game from '../../../../../model/game/Game';
 import Profile from '../../../../../model/Profile';
+import FsProvider from '../../../../../providers/generic/file/FsProvider';
+import appWindow from '../../../../../providers/node/app/app_window';
+import path from '../../../../../providers/node/path/path';
 
 export default class ShimloaderGameInstructions extends GameInstructionGenerator {
 
     public async generate(game: Game, profile: Profile): Promise<GameInstruction> {
-        const luaDir = profile.joinToProfilePath("shimloader", "mod");
-        const pakDir = profile.joinToProfilePath("shimloader", "pak");
-        const cfgDir = profile.joinToProfilePath("shimloader", "cfg");
-        const overlayDir = profile.joinToProfilePath("shimloader", "overlay");
+        const isProton = appWindow.getPlatform() === 'linux';
+
+        // The shim resolves these paths inside Wine, so under Proton they need the Z: drive prefix.
+        let profilePath = profile.getProfilePath();
+        if (isProton) {
+            profilePath = `Z:${await FsProvider.instance.realpath(profilePath)}`;
+        }
+
+        const luaDir = path.join(profilePath, "shimloader", "mod");
+        const pakDir = path.join(profilePath, "shimloader", "pak");
+        const cfgDir = path.join(profilePath, "shimloader", "cfg");
+        const overlayDir = path.join(profilePath, "shimloader", "overlay");
 
         return {
             moddedParameterList: [
