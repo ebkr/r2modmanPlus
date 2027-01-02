@@ -27,6 +27,7 @@ export default {
     'ru': langRu,
     'ro': langRo,
     'zh-CN': langZhCn,
+	'ja': langJa,
 };
 
 export const datetimeFormats = {
