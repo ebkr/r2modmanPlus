@@ -4,6 +4,7 @@ import langKo, { dateTimeFormat as koDateTimeFormat } from './ko';
 import langRu, { dateTimeFormat as ruDateTimeFormat } from './ru';
 import langRo, { dateTimeFormat as roDateTimeFormat } from './ro';
 import langZhCn, { dateTimeFormat as zhCnDateTimeFormat } from './zh-CN';
+import langZhTw, { dateTimeFormat as zhTwDateTimeFormat } from './zh-TW';
 import { PlatformMessageFormat } from './base/platforms/PlatformMessageFormat';
 import { ModListStatusMessageFormat } from './base/modListStatus/ModListStatusMessageFormat';
 import { BannerMessageFormat } from './base/banners/BannerMessageFormat';
@@ -27,6 +28,7 @@ export default {
     'ru': langRu,
     'ro': langRo,
     'zh-CN': langZhCn,
+    'zh-TW': langZhTw,
 };
 
 export const datetimeFormats = {
@@ -36,6 +38,7 @@ export const datetimeFormats = {
     [langRu.metadata.locale]: ruDateTimeFormat,
     [langRo.metadata.locale]: roDateTimeFormat,
     [langZhCn.metadata.locale]: zhCnDateTimeFormat,
+    [langZhTw.metadata.locale]: zhTwDateTimeFormat,
 };
 
 // TODO - Use for language selection screens
